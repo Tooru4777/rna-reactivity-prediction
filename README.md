@@ -1,4 +1,4 @@
-# Leakage-Safe RNA Reactivity Prediction
+# RNA Reactivity Prediction with Audited Sequence Splits
 
 A reproducible PyTorch ablation study for per-nucleotide RNA chemical
 reactivity prediction using the
@@ -7,12 +7,28 @@ dataset. The project compares CNN, Bi-LSTM, Transformer, and ViennaRNA-derived
 secondary-structure features while auditing exact-sequence leakage in ordinary
 row-random validation.
 
-The reportable experiment uses real competition measurements only. Competition
+The experiments use real competition measurements only. Competition
 data and model checkpoints are not redistributed.
+
+## Data source and rerun status
+
+The [official dataset description](https://www.kaggle.com/competitions/stanford-ribonanza-rna-folding/data)
+states that `OLD/train_data.csv` was replaced on October 27, 2023 after
+corrections to `reactivity_error_*` and a few `SN_filter` values; other columns
+were unchanged. The historical V9/V10 cohort used the superseded snapshot.
+V17/V18 record a corrected-current source snapshot and a different selected
+cohort. These versions must not be treated as interchangeable, because quality
+eligibility is part of this project's cohort selection.
+
+See the [data-version audit](docs/data_version_audit.md) for source checksums,
+cohort checks, available evidence, and whether further training is needed.
+Recomputing archived error totals checks saved arithmetic; replaying saved
+checkpoints checks evaluation; neither is a new training run. The frozen V18
+model choice and the locked final-test protocol remain in place.
 
 ## Current V18 development evidence
 
-The completed convergence study is archived in
+The completed extended-budget development study is archived in
 [`results/kaggle-v18-df2d87b`](results/kaggle-v18-df2d87b/README.md).
 It uses the same current-data 1,000-sequence cohort and fixed similarity split
 as V17: 1,781 eligible profiles, 176,351 measured positions, three training seeds,
@@ -124,6 +140,12 @@ cohort of 1,000 unique RNA sequences (1,820 experimental profiles). Three
 mean sequence-grouped CV MAE; each selected checkpoint was then evaluated on
 that seed's held-out test partition.
 
+All V10 variants used the same fixed 15-epoch budget. The best CV checkpoint
+was selected within that budget. This historical ranking is conditional on
+the shared configuration and does not establish which architecture would be
+best after separate tuning or training to convergence. V18's longer-budget
+development results above are separate evidence, with their own stopping limits.
+
 | Model | Parameters | Grouped CV MAE | Held-out test MAE |
 |---|---:|---:|---:|
 | CNN only | 43,074 | 0.2249 ± 0.0052 | 0.2221 ± 0.0037 |
@@ -149,6 +171,8 @@ aggregates, exact-length counts, and error analysis. The archived headline
 metrics were independently recomputed from saved error numerators and
 denominators to within `7.5e-9`; a SHA-256 inventory protects every compact
 CSV, JSON, and PNG artifact.
+This arithmetic check does not retrain a model or turn the historical OLD-data
+scores into corrected-current estimates.
 
 ## Research question
 
@@ -190,15 +214,16 @@ New Kaggle runs save the complete exact-length cohort table as
 experiment-profile rows by exact sequence, and zero-count lengths between the
 minimum and maximum remain explicit in the CSV.
 
-There are no exact duplicate rows. The quality report records 129 repeated
-sequence/experiment keys rather than silently removing them because the source
-can contain distinct experimental profiles for one key. Grouping by sequence
-keeps all such profiles in the same partition.
+The V10 cohort has no exact duplicate rows. Its quality report records 129
+repeated sequence/experiment keys rather than silently removing them because
+the source can contain distinct experimental profiles for one key. Grouping by
+sequence keeps all such profiles in the same partition.
 
-## Leakage-safe evaluation
+## Audited sequence-split evaluation
 
-Both split strategies use the same cohort, seeds, model configurations, and
-metric:
+The development protocols compare the following split strategies under their
+recorded cohort, model configurations, and metric. V10 used the first two;
+V17/V18 also include similarity-clustered development evaluation:
 
 - **Row-random:** rows are split directly; repeated sequences can cross
   partitions.
@@ -225,10 +250,11 @@ checksum-matched audit. This supports the limited claim that no qualifying
 cross-partition hit was detected under the recorded MMseqs2 procedure; it does
 not establish that the partitions are universally homology-free.
 
-The row-random splits contained 153–158 overlapping sequences between train and
-CV and 151–161 between train and test. Every grouped train/CV/test overlap count
-was zero. Grouping raised mean CV MAE by 0.0044 for CNN only, 0.0072 for CNN +
-Bi-LSTM, 0.0061 for the Transformer, and 0.0004 for the ViennaRNA model.
+The historical V10 row-random splits contained 153–158 overlapping sequences
+between train and CV and 151–161 between train and test. Every grouped
+train/CV/test overlap count was zero. Grouping raised mean CV MAE by 0.0044 for
+CNN only, 0.0072 for CNN + Bi-LSTM, 0.0061 for the Transformer, and 0.0004 for
+the ViennaRNA model.
 
 These differences show that the row-random protocol is contaminated by exact-
 sequence reuse. Their magnitude is model- and split-dependent: it combines
@@ -241,6 +267,15 @@ reported as a universal causal leakage effect.
 ACGU one-hot ──> padding-safe CNN ──> packed Bi-LSTM ──> masked Transformer ──> reactivity
      + optional ViennaRNA MFE channels: paired-left, paired-right, unpaired
 ```
+
+**Frozen-source documentation clarification.** The versioned model source is
+unchanged because its hash is part of the frozen evidence. Some explanatory
+docstrings are too strong: two stride-1 kernel-5 convolutions have a 9-nt local
+sequence receptive field; Bi-LSTM context and attention capacity do not prove
+learned base pairing or a sequence-length advantage; a residual connection does
+not guarantee better training or scores. ViennaRNA channels are predicted
+paired/unpaired states, not established base pairs, and may carry information
+computed from the full sequence even in a CNN-only model.
 
 The current ablation registry includes six variants:
 
@@ -255,8 +290,10 @@ The current ablation registry includes six variants:
 
 The real, shuffled, and zero controls have identical parameter counts and, for
 the same training seed, identical initialisation. The shuffle seed is fixed
-independently of the training seed. This separates useful position-specific
-structure information from extra input width or parameter count.
+independently of the training seed. These controls hold input width and parameter
+count constant when testing the predictive value of correctly positioned
+structure channels. They do not identify a biological mechanism or prove that
+the predicted base pairs are correct.
 
 Padding is excluded at each stage: per-position LayerNorm avoids batch-statistic
 contamination, CNN padded activations are zeroed, the Bi-LSTM uses packed
@@ -397,9 +434,10 @@ docs/                        development journal
 
 ## Limitations
 
-- The archived V10 experiment samples 1,000 quality-eligible sequences rather
-  than the full Ribonanza corpus; the V17/V18 current-data development subset is complete, but full-corpus
-  training and an independent final test have not been performed.
+- V10 and V17/V18 each use a selected 1,000-sequence development cohort rather
+  than the full Ribonanza corpus. V17/V18 training is complete for that selected
+  cohort; full-corpus training and an independent final test have not been
+  performed.
 - Three repeated holdouts quantify seed sensitivity but do not replace an
   external test set or RNA-family-aware benchmark.
 - MMseqs2 similarity clustering is an operational threshold definition, not a
@@ -423,6 +461,24 @@ Early single-split experiments are retained in
 development record. They used a different padding implementation and evaluation
 protocol and are not comparable with, or used to support, the current model
 ranking.
+
+## Near-term work
+
+1. Complete the source-version and development-exposure evidence described in
+   the [data-version audit](docs/data_version_audit.md), without changing the
+   frozen V18 model choice.
+2. Follow the [frozen final-test protocol](docs/final_test_protocol.md). Keep
+   final evaluation locked until its cohort, exclusion audits, and access gate
+   meet that protocol's conditions.
+3. Explain the verified development results, failed approaches, and limits in
+   a short report that distinguishes model selection from independent testing.
+
+A small-model ViennaRNA comparison or probe-by-nucleotide error analysis is a
+possible later exploratory study, not a requirement for this frozen evaluation.
+It would need its own declared protocol and must not feed model changes back
+into the frozen test. Reverse-complementing an RNA changes the molecule and
+can change folding and probe response; it is not an augmentation that preserves
+measured reactivity labels.
 
 ## References
 

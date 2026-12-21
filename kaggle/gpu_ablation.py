@@ -221,17 +221,13 @@ def checkout_repository(repository=REPOSITORY, repository_ref=REPOSITORY_REF,
 
 def find_competition_input(root=KAGGLE_INPUT_ROOT):
     """Find the corrected train_data.csv while rejecting superseded OLD data."""
-    candidates = sorted(root.rglob("train_data.csv")) if root.is_dir() else []
+    candidates = sorted(
+        path for path in root.rglob("train_data.csv") if path.is_file()
+    ) if root.is_dir() else []
     current_candidates = [
         path for path in candidates
         if not any(part.casefold() == "old" for part in path.parts)
     ]
-    competition_candidates = [
-        path for path in current_candidates
-        if "stanford-ribonanza-rna-folding" in path.parts
-    ]
-    if len(competition_candidates) == 1:
-        return competition_candidates[0]
     if len(current_candidates) == 1:
         return current_candidates[0]
     if not current_candidates and candidates:

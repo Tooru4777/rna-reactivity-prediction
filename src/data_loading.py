@@ -13,7 +13,7 @@ def _is_legacy_ribonanza_path(path):
 
 
 def resolve_ribonanza_train_data(path, allow_legacy=False):
-    """Resolve the current official train CSV from a file or directory.
+    """Resolve an explicit train CSV or one unambiguous file in a directory.
 
     Kaggle retains the original competition file under ``OLD/train_data.csv``.
     That file predates corrections to ``reactivity_error_*`` and a small number
@@ -30,18 +30,19 @@ def resolve_ribonanza_train_data(path, allow_legacy=False):
             )
         return requested.resolve()
 
-    search_root = requested if requested.is_dir() else requested.parent
-    candidates = sorted(search_root.rglob("train_data.csv")) if search_root.is_dir() else []
+    if not requested.is_dir():
+        raise FileNotFoundError(
+            f"Requested Ribonanza data path does not exist: {requested}. "
+            "No alternative file will be selected."
+        )
+    candidates = sorted(
+        candidate for candidate in requested.rglob("train_data.csv")
+        if candidate.is_file()
+    )
     current_candidates = [
         candidate for candidate in candidates
         if not _is_legacy_ribonanza_path(candidate)
     ]
-    competition_candidates = [
-        candidate for candidate in current_candidates
-        if "stanford-ribonanza-rna-folding" in candidate.parts
-    ]
-    if len(competition_candidates) == 1:
-        return competition_candidates[0].resolve()
     if len(current_candidates) == 1:
         return current_candidates[0].resolve()
 

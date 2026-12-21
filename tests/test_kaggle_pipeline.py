@@ -58,6 +58,18 @@ def test_missing_competition_data_has_clear_error(tmp_path):
         find_competition_input(tmp_path)
 
 
+@pytest.mark.parametrize("second_folder", ["copy", "stanford-ribonanza-rna-folding/copy"])
+def test_runner_rejects_multiple_non_old_sources(tmp_path, second_folder):
+    official = tmp_path / "stanford-ribonanza-rna-folding" / "train_data.csv"
+    alternative = tmp_path / second_folder / "train_data.csv"
+    for candidate in (official, alternative):
+        candidate.parent.mkdir(parents=True, exist_ok=True)
+        candidate.touch()
+
+    with pytest.raises(FileNotFoundError, match="Could not uniquely locate"):
+        find_competition_input(tmp_path)
+
+
 def test_checkout_repository_uses_branch_clone(monkeypatch, tmp_path):
     calls = []
     monkeypatch.setattr(

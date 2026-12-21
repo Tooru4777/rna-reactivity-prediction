@@ -329,6 +329,40 @@ def test_resolve_ribonanza_data_prefers_current_over_old(tmp_path):
     assert resolve_ribonanza_train_data(tmp_path) == current.resolve()
 
 
+@pytest.mark.parametrize("allow_legacy", [False, True])
+def test_resolve_ribonanza_data_never_replaces_missing_explicit_file(tmp_path, allow_legacy):
+    alternative = tmp_path / "train_data.csv"
+    alternative.touch()
+    requested = tmp_path / "mistyped_train_data.csv"
+
+    with pytest.raises(FileNotFoundError, match="Requested Ribonanza data path does not exist"):
+        resolve_ribonanza_train_data(requested, allow_legacy=allow_legacy)
+
+
+def test_resolve_ribonanza_data_explicit_legacy_file_requires_opt_in(tmp_path):
+    legacy = tmp_path / "OLD" / "train_data.csv"
+    legacy.parent.mkdir()
+    legacy.touch()
+    (tmp_path / "train_data.csv").touch()
+
+    with pytest.raises(FileNotFoundError, match="Refusing superseded OLD"):
+        resolve_ribonanza_train_data(legacy)
+    assert resolve_ribonanza_train_data(legacy, allow_legacy=True) == legacy.resolve()
+
+
+@pytest.mark.parametrize("second_folder", ["copy", "stanford-ribonanza-rna-folding/copy"])
+def test_resolve_ribonanza_data_rejects_multiple_non_old_sources(tmp_path, second_folder):
+    official = tmp_path / "stanford-ribonanza-rna-folding" / "train_data.csv"
+    alternative = tmp_path / second_folder / "train_data.csv"
+    for candidate in (official, alternative):
+        candidate.parent.mkdir(parents=True, exist_ok=True)
+        candidate.touch()
+
+    with pytest.raises(FileNotFoundError, match="Could not uniquely resolve"):
+        resolve_ribonanza_train_data(tmp_path)
+    assert resolve_ribonanza_train_data(official) == official.resolve()
+
+
 def test_full_loader_filters_quality_and_excludes_error_columns(tmp_path):
     frame = pd.DataFrame({
         "sequence": ["AAAA", "CCCC"],
