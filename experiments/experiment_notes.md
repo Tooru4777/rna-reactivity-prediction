@@ -5,6 +5,8 @@
 > padding-safe, grouped, multi-seed protocol and its versioned result artifacts
 > supersede these notes for model selection and external reporting. BatchNorm
 > was later replaced by per-position LayerNorm after a padding-statistics audit.
+> Several early runs changed more than one setting at once. Their mechanistic
+> explanations below remain exploratory hypotheses, not isolated causal effects.
 
 ## Hyperparameter Tuning Log
 
@@ -28,31 +30,35 @@
   - `cnn_out_dim` increased from 64 → 128
   - Added Dropout between CNN layers
   - Training loss aligned with Kaggle's Clipped MAE evaluation metric
-  - `weight_decay` reduced: 1e-4 → 1e-5 (was over-regularising)
+  - `weight_decay` reduced: 1e-4 → 1e-5 (over-regularisation was an early hypothesis)
   - `scheduler patience` reduced: 3 → 2 (more aggressive LR decay)
 - **Observations**:
-  - BatchNorm significantly improved gradient flow through CNN layers
-  - But discovered a critical bug: clamping predictions in training loss caused gradient vanishing
-  - Model stopped learning after ~10 epochs
+  - The combined CNN/normalization changes appeared to improve early training;
+    the independent BatchNorm effect was not isolated
+  - Identified zero direct loss gradients for predictions outside the clamp
+    interval; this is distinct from proving a network-wide vanishing-gradient mechanism
+  - The observed loss plateaued after ~10 epochs
 
 ---
 
-### Experiment 3: Gradient Vanishing Fix + Residual Connection (v3)
+### Experiment 3: Prediction-Clipping Fix + Residual Connection (v3)
 - **Date**: 2026-05-19
 - **Changes**:
-  - Fixed gradient vanishing: only clamp targets, not predictions, during training
+  - Removed the clipped-prediction loss branch: only clamp targets during training
   - Added residual connection from LSTM output to Transformer output
   - Evaluation still uses fully clipped MAE (both preds and targets in [0,1])
 - **Observations**:
   - Training loss now decreases smoothly across all epochs
-  - Residual connection improved early-epoch stability
-  - Model converges to a reasonable CV loss
+  - Early training appeared more stable after the combined clipping/residual
+    changes; this did not isolate the residual connection's contribution
+  - CV loss reached a plateau within this exploratory run's budget; this did
+    not establish convergence for other settings
 
 ---
 
 ## Key Takeaways
 
-1. **Training vs. evaluation metrics can differ**: It's valid (and sometimes necessary) to use a different loss formulation during training than the final evaluation metric, as long as they optimise the same objective.
+1. **Training vs. evaluation metrics can differ**: It's valid (and sometimes necessary) to use a different loss formulation during training than the final evaluation metric, provided the surrogate is justified and checkpoint selection uses the declared evaluation metric. The two objectives here are related but not identical.
 
 2. **Padding changes normalization conclusions**: BatchNorm appeared to
    stabilise the early exploratory model, but a later padding audit showed that
@@ -60,17 +66,26 @@
    reportable model uses per-position LayerNorm and explicitly zeroes padded CNN
    activations.
 
-3. **Residual connections are cheap insurance**: The `transformer_out + lstm_out` residual costs almost nothing computationally but prevents the Transformer from hurting performance when it hasn't learned useful patterns yet.
+3. **Residual connections are an optimization choice**: The `transformer_out + lstm_out` residual is inexpensive and may aid optimization; it does not guarantee that adding a Transformer cannot worsen performance.
 
-4. **Weight decay needs careful tuning**: 1e-4 was too aggressive for this dataset size, causing underfitting. Reducing to 1e-5 improved generalisation.
+4. **Weight decay needs careful tuning**: The early run favoured 1e-5 over 1e-4. Without a controlled, replicated comparison this does not establish an underfitting mechanism or a generalisation benefit.
 
-## TODO: Future Experiments
+## Historical ideas and current priorities
 
-- [ ] Try replacing LSTM with GRU (fewer parameters, faster training)
-- [ ] Experiment with larger Transformer (4 layers instead of 2)
-- [ ] Add positional encoding explicitly instead of relying on LSTM
-- [ ] Try multi-task learning: predict reactivity + secondary structure jointly
-- [ ] Data augmentation: reverse complement sequences
+GRU replacement, larger Transformers, explicit positional encoding, and joint
+reactivity/structure learning were early ideas. They are deferred and are not
+part of the [frozen V18 evaluation](../docs/final_test_protocol.md).
+
+The immediate priorities are the [source-version audit](../docs/data_version_audit.md),
+complete development-exposure evidence, and the frozen protocol's final-test
+access conditions. A small-model ViennaRNA comparison or probe-by-base error
+analysis would be a separate later exploratory study, not a change to the
+selected V18 model.
+
+The proposed reverse-complement augmentation is not adopted: complementing and
+reversing a single-stranded RNA changes the molecule, potentially changing both
+folding and probe response. Its measured reactivity labels cannot simply be
+copied or reversed.
 
 ---
 
@@ -90,14 +105,16 @@
 
 ---
 
-### Experiment 5: Padding-safe repeated grouped evaluation (reportable)
+### Experiment 5: Historical OLD-data repeated grouped evaluation
 
-- **Date**: 2026-08-07
-- **Training commit**: `bff599f5bfa59ccf6a2d202a35231a76384b843a`
+- **Validated rerun date**: 2026-08-11
+- **Training commit**: `fec86dc0b2fd23e2e5433b6c65380a9baad1a9f5`
 - **Compute**: one Kaggle Tesla P100 16 GB
 - **Cohort**: 1,000 quality-eligible sequences, 1,820 profiles
 - **Protocol**: row-random and exact-sequence-grouped 70/15/15 splits; seeds
   42, 123, and 2026; CV checkpoint selection followed by held-out testing
+- **Training budget**: 15 epochs for every variant under a shared configuration;
+  this is a budget-conditioned comparison, not independent tuning to convergence
 - **Metric**: nucleotide-weighted clipped MAE
 - **Results**:
   - Full model (+ ViennaRNA 7d): grouped CV `0.1947 ± 0.0055`, repeated
@@ -114,6 +131,9 @@
     composition.
   - Results are internal repeated holdouts, not external validation or a
     competition leaderboard result.
+  - This benchmark used the superseded `OLD/train_data.csv` snapshot. Saved-score
+    recomputation checks its arithmetic; it does not reproduce these scores
+    using corrected-current quality eligibility.
 
-See [`results/kaggle-v9-bff599f`](../results/kaggle-v9-bff599f/README.md) for
+See [`results/kaggle-v10-fec86dc`](../results/kaggle-v10-fec86dc/README.md) for
 the compact evidence package.

@@ -1,0 +1,158 @@
+{
+  "archives": {
+    "kaggle-v10-fec86dc": {
+      "archived_reportable_flag": null,
+      "checks": {
+        "cohort_data_sha256": null,
+        "cohort_sha256": false,
+        "experiment_type_rows": false,
+        "finite_targets": false,
+        "profiles": false,
+        "source_bytes": null,
+        "source_sha256": null,
+        "unique_sequences": true
+      },
+      "data_version_action": "rerun_required_for_current_snapshot_claim",
+      "expected": {
+        "cohort_data_sha256": null,
+        "cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+        "profiles": 1820,
+        "source_sha256": null,
+        "unique_sequences": 1000
+      },
+      "observed": {
+        "cohort_data_sha256": null,
+        "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+        "experiment_type_rows": {
+          "2A3_MaP": 845,
+          "DMS_MaP": 936
+        },
+        "finite_targets": 176351,
+        "profiles": 1781,
+        "unique_sequences": 1000
+      },
+      "run_mode": "historical_holdout",
+      "status": "different_cohort"
+    },
+    "kaggle-v17-9d904ff": {
+      "archived_reportable_flag": false,
+      "checks": {
+        "cohort_data_sha256": true,
+        "cohort_sha256": true,
+        "experiment_type_rows": true,
+        "finite_targets": true,
+        "profiles": true,
+        "source_bytes": true,
+        "source_sha256": true,
+        "unique_sequences": true
+      },
+      "data_version_action": "no_data_version_rerun_needed",
+      "expected": {
+        "cohort_data_sha256": "b22fa846f25f22bb096045abb9ee5706028e1f60d78cf751c6329bfb7410a89b",
+        "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+        "profiles": 1781,
+        "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+        "unique_sequences": 1000
+      },
+      "observed": {
+        "cohort_data_sha256": "b22fa846f25f22bb096045abb9ee5706028e1f60d78cf751c6329bfb7410a89b",
+        "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+        "experiment_type_rows": {
+          "2A3_MaP": 845,
+          "DMS_MaP": 936
+        },
+        "finite_targets": 176351,
+        "profiles": 1781,
+        "unique_sequences": 1000
+      },
+      "run_mode": "development",
+      "status": "source_and_cohort_match"
+    },
+    "kaggle-v18-df2d87b": {
+      "archived_reportable_flag": false,
+      "checks": {
+        "cohort_data_sha256": true,
+        "cohort_sha256": true,
+        "experiment_type_rows": true,
+        "finite_targets": true,
+        "profiles": true,
+        "source_bytes": true,
+        "source_sha256": true,
+        "unique_sequences": true
+      },
+      "data_version_action": "no_data_version_rerun_needed",
+      "expected": {
+        "cohort_data_sha256": "b22fa846f25f22bb096045abb9ee5706028e1f60d78cf751c6329bfb7410a89b",
+        "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+        "profiles": 1781,
+        "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+        "unique_sequences": 1000
+      },
+      "observed": {
+        "cohort_data_sha256": "b22fa846f25f22bb096045abb9ee5706028e1f60d78cf751c6329bfb7410a89b",
+        "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+        "experiment_type_rows": {
+          "2A3_MaP": 845,
+          "DMS_MaP": 936
+        },
+        "finite_targets": 176351,
+        "profiles": 1781,
+        "unique_sequences": 1000
+      },
+      "run_mode": "development",
+      "status": "source_and_cohort_match"
+    },
+    "kaggle-v9-bff599f": {
+      "archived_reportable_flag": null,
+      "checks": {
+        "cohort_data_sha256": null,
+        "cohort_sha256": false,
+        "experiment_type_rows": false,
+        "finite_targets": false,
+        "profiles": false,
+        "source_bytes": null,
+        "source_sha256": null,
+        "unique_sequences": true
+      },
+      "data_version_action": "rerun_required_for_current_snapshot_claim",
+      "expected": {
+        "cohort_data_sha256": null,
+        "cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+        "profiles": 1820,
+        "source_sha256": null,
+        "unique_sequences": 1000
+      },
+      "observed": {
+        "cohort_data_sha256": null,
+        "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+        "experiment_type_rows": {
+          "2A3_MaP": 845,
+          "DMS_MaP": 936
+        },
+        "finite_targets": 176351,
+        "profiles": 1781,
+        "unique_sequences": 1000
+      },
+      "run_mode": "historical_holdout",
+      "status": "different_cohort"
+    }
+  },
+  "audit_schema_version": 1,
+  "environment": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.7"
+  },
+  "limitations": [
+    "Matches use archived local fingerprints, not an official Kaggle-published checksum.",
+    "The historical OLD CSV was not compared; flag changes and their individual effects are not counted.",
+    "Cohort resampling follows the current loader, archived sample size and seed; row order affects selection.",
+    "This check does not validate training, model rankings, checkpoint outputs, or final-test eligibility."
+  ],
+  "scope": "Source bytes and development cohort values only; no prediction or test evaluation.",
+  "source": {
+    "filename": "train_data.csv",
+    "sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+    "size_bytes": 2364840039
+  }
+}

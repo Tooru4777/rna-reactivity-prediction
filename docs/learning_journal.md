@@ -5,7 +5,11 @@
 I started this project as my first hands-on deep learning project applied to a
 real bioinformatics problem. My prior knowledge included foundational machine
 learning concepts from online courses, but I had not previously built an
-end-to-end research pipeline or worked with biological sequence data.
+end-to-end machine learning pipeline for biological sequence data.
+
+These notes retain the original learning chronology. Early architectural and
+debugging explanations are exploratory interpretations unless a controlled
+comparison is recorded; they are not evidence of a biological mechanism.
 
 ## Week 1: Understanding the Problem (May 2026)
 
@@ -20,19 +24,27 @@ by structural context. It is informative about folding but is not a direct 3D
 structure label.
 
 ### Challenge
-The competition dataset is massive (~1.6 GB). I needed to learn how to handle data that doesn't fit in memory, which led me to understand PyTorch's `Dataset` and `DataLoader` abstraction.
+The competition uses a large, wide CSV. I needed to learn memory-bounded loading,
+which led me to understand PyTorch's `Dataset` and `DataLoader` abstractions.
 
 ## Week 2: Building the Pipeline
 
 ### Data preprocessing
 - Implemented one-hot encoding for RNA sequences (A → [1,0,0,0], etc.)
 - Learned about zero-padding and masking for variable-length sequences
-- This was tricky: I initially forgot to mask the loss, and the model learned to predict zeros everywhere (because that minimises loss at padded positions)
+- I initially forgot to mask the loss, and the early model tended toward zero
+  predictions. Padded zero targets contributed to that loss; this was a
+  plausible contributor rather than an isolated explanation of every prediction.
 
 ### Model architecture decisions
-1. **Why CNN first?** RNA has local structural motifs (hairpins, bulges) that span 3-7 nucleotides. A 1D CNN with kernel_size=5 is perfect for detecting these.
-2. **Why Bi-LSTM?** RNA folding involves long-range base-pairing (e.g., position 10 pairs with position 150). A bidirectional LSTM can capture these dependencies.
-3. **Why Transformer on top?** Self-attention can directly model position-to-position interactions without the sequential bottleneck of LSTM.
+1. **Why CNN first?** A 1D CNN with `kernel_size=5` is a reasonable way to learn short sequence patterns; the ablation tests whether this local representation is useful.
+2. **Why Bi-LSTM?** Bidirectional recurrence gives each position sequence context from both directions, although it does not explicitly encode base pairs.
+3. **Why Transformer on top?** Self-attention provides direct position-to-position interactions; its value still has to be established experimentally.
+
+The versioned model source keeps its original content and hash. Its older explanatory
+docstrings should be read with the [documentation clarification](../README.md#model-design):
+architectural capacity does not prove learned base pairs, and ViennaRNA states
+are predictions rather than measured structure labels.
 
 ### What didn't work
 - A pure Transformer performed poorly in an early exploratory run. Adding an
@@ -42,24 +54,30 @@ The competition dataset is massive (~1.6 GB). I needed to learn how to handle da
 
 ## Week 3: Training and Debugging
 
-### The gradient vanishing incident
+### Debugging prediction clipping
 This was the most educational experience of the project. My training loop looked correct, the loss decreased for the first few epochs, then completely plateaued. I spent hours checking:
 - Data loading (correct ✓)
 - Model architecture (correct ✓)
 - Learning rate (tried multiple values, no help)
 
-Eventually, I traced the issue to this line:
+I identified a gradient-flow problem in this line:
 ```python
 preds_clipped = torch.clamp(predictions, 0.0, 1.0)
 ```
 
-During training, this kills gradients for any prediction outside [0, 1]. But early in training, the model frequently predicts values outside this range. With zero gradients, it can never learn to correct them. The fix was simple but non-obvious: only clamp the targets during training, and clamp both during evaluation.
+Clamping supplies zero derivative with respect to a prediction outside [0, 1],
+so that position cannot directly correct its error through the clipped loss.
+Shared parameter updates from other positions can still change that prediction;
+this does not mean the entire network can never learn. The revised training
+loss clamps only the targets, while evaluation clamps predictions and targets.
+The old exploratory run does not isolate clipping from every other cause of
+the plateau.
 
 ### What I learned
 - Always check gradient flow when training stalls
 - Training loss and evaluation metric don't have to be identical
 - `torch.clamp` supplies zero gradient outside the retained interval, which can
-  prevent an out-of-range prediction from moving back toward the target
+  block that position's direct corrective gradient
 
 ## Reflections
 
@@ -79,9 +97,21 @@ During training, this kills gradients for any prediction outside [0, 1]. But ear
 - ML engineering: debugging training dynamics, hyperparameter tuning
 - Software engineering: modular code design, Git version control
 
-## Next Steps
+## Current next steps
 
-I plan to explore:
-1. **Graph Neural Networks** for explicitly modelling base-pairing interactions
-2. **SE(3)-equivariant architectures** for physically consistent 3D predictions
-3. **Attention visualisation** to understand what structural features the model learns
+The [V18 research decision](final_test_protocol.md) now fixes the model and
+evaluation design. The immediate work is to finish the
+[data-version audit](data_version_audit.md), recover the complete development
+exposure evidence, and keep final evaluation locked until the declared access
+conditions are met. I also need to explain what the existing results establish
+and what remains uncertain.
+
+A small sequence model with and without ViennaRNA features, or an error
+analysis by probe and A/C/G/U, could be a separate later exploratory project.
+These ideas do not change the frozen V18 selection. GNNs, 3D equivariant models,
+and attention visualisation are deferred ideas rather than necessary next steps;
+attention weights alone would not demonstrate base-pairing mechanisms.
+
+Reverse-complementing a single-stranded RNA changes its sequence and can change
+its folding and chemical reactivity. Measured labels cannot simply be retained
+or reversed for that new molecule.
