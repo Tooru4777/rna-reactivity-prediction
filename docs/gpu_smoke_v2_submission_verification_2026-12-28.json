@@ -1,0 +1,16 @@
+{
+  "competition_source_verified": true,
+  "execution_verified": false,
+  "expected_serialization": "UTF-8 LF bytes emitted by the original Linux submission environment",
+  "limits": "Server-persisted source and requested accelerator do not establish execution, actual allocation, data identity or successful smoke outputs.",
+  "observed_on": "2026-12-28 Asia/Taipei",
+  "other_input_sources_absent": true,
+  "persisted_accelerator": "NvidiaTeslaT4",
+  "persisted_docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "private_kernel_verified": true,
+  "retrieved_kernel_version": 2,
+  "server_metadata_sha256": "31b76cc6912ab9c5ea35e48356202ccf3f5fa830e5d059781f0e36c0de48480e",
+  "server_source_sha256": "e3b37b0b311e2594758e75435b1d54673edced1ecfd6e753f3aacc80c25d8ab5",
+  "source_matches_pinned_runner_with_staged_settings": true,
+  "submitted_commit": "d72bff2adb3604203f9e1a7a365099810b78cd0b"
+}

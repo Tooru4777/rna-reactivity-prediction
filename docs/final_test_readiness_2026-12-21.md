@@ -67,9 +67,9 @@ and unresolved history blocks final-cohort construction.
 | V17 and V18 | Complete 1,000-sequence membership is saved privately and digest-checked. | Integrate the recovered membership and run provenance in the formal registry, retaining both versions' lineage even if members coincide. |
 | V9 and V10 | Complete membership was recovered from a fresh official OLD download using only `sequence` and `SN_filter`, original first-occurrence order and sampling seed 42. All 1,000 sequences match the full recorded `94fdb9d6...` fingerprint; they have 1,820 eligible profiles. | Register the recovered private membership and provenance. The new download's source hash was not recorded by the original runs and must not be retroactively presented as their measured source-file hash. No OLD target values were parsed or verified. |
 | V5 | Logs show training on 309 unique sequences and 560 profiles. | Recover its full members and lineage. Do not omit this earlier training cohort merely because later archives are available. |
-| V4 | A log records loading 974 rows before a GPU error. | Recover the relevant input membership and determine the actual access stage. A later GPU failure alone does not settle the exposure classification. |
+| V4 | Metadata reconstruction recovered 974 unique sequences/profiles and split counts 681/146/147, matching the saved report. | Review source lineage and actual access stage. A later GPU failure alone does not settle exposure classification; counts are not an original membership fingerprint. |
 | V2, V3, and V6 | Available logs are empty arrays (`[]`). | Inventory metadata, versions, input attachments, outputs, and other execution evidence. An empty log is not proof that no sequence was exposed. |
-| V7 and V8 | Inventory is incomplete. | Establish whether each run executed, which inputs it accessed, and whether its full members can be recovered. |
+| V7 and V8 | Both versions are inventoried as unresolved; no version-specific local execution evidence was located. | Obtain execution/source/input evidence and determine whether complete members can be recovered. |
 | Other local 1,000-row slice | An all-2A3 cohort has a different digest prefix, `e851d3`. | Register its own membership and actual use. It is not the 1,000-sequence V9/V10 cohort and cannot fill that gap. |
 | Small smoke fixtures | Separate 12-row and 20-row fixture inputs are available for registration. | Record their members, source, and actual training/evaluation use; deduplicate the union while retaining provenance. |
 | This review and GPU simulation | Provenance reconstruction and the already-exposed-data simulation are additional history. | Record their actual input and target-parsing scope, artifacts, and access purpose. Do not describe them as independent testing or as completion of older missing history. |
@@ -164,6 +164,10 @@ unequal cluster sizes, and distinct errors across seeds.
 
 Runtime and fixture work can proceed while history is recovered, but it cannot
 bypass the complete-history dependency or unlock a new cohort.
+Further archival retrieval is timeboxed to four hours of the remaining
+sixteen-hour planning allowance. Unrecovered evidence stays explicitly
+unresolved after that timebox; it does not become clearance or a reduced
+definition of complete history.
 
 ## Authorized GPU simulation
 
@@ -182,6 +186,13 @@ mount locations or an explicit `RNA_DATA_PATH`, and logs its start before
 discovery. This avoids recursively enumerating the large competition tree;
 it does not establish why version 1 was cancelled. The complete local CPU
 suite passed 176 tests for this change.
+
+The server-persisted version-2 source and metadata were also downloaded and
+checked against the exact pinned runner plus Linux-staged settings. The
+[submission verification receipt](gpu_smoke_v2_submission_verification_2026-12-28.json)
+records matching source bytes, private status, the requested T4 shape and the
+sole competition attachment. It verifies submission provenance only, not
+execution or actual GPU allocation. The same job remains under observation.
 
 The configured simulation is a
 non-reportable plumbing check using only the already-exposed 1,000-sequence

@@ -42,6 +42,22 @@ This command is an acceptance check to execute, not a claim it has passed. A
 receipt is created only after all checks pass and must use a new path. It checks
 artifact/runtime-reported source identity rather than rereading the full CSV.
 
+The queued version's persisted source and metadata were retrieved with:
+
+```bash
+kaggle kernels pull tooru4777/rna-reactivity-readiness-smoke/2 -p outputs/readiness-smoke-v2-source -m
+```
+
+Both local helper/runner texts were first compared to Git blobs at
+`d72bff2adb3604203f9e1a7a365099810b78cd0b`. `stage_submission` from that helper
+then generated a private smoke payload with the same commit and kernel ID.
+Its UTF-8 LF bytes, as emitted by the original Linux environment, exactly
+matched the server-saved script. Metadata checks confirmed private status,
+GPU enabled, `NvidiaTeslaT4`, the one competition source and no other input
+sources. The [receipt](gpu_smoke_v2_submission_verification_2026-12-28.json)
+retains both downloaded-file hashes. This is a source/configuration check,
+not evidence of a completed GPU execution.
+
 ## Metadata-only historical membership reproduction
 
 The official OLD file was downloaded alone; the mounted competition corpus was
