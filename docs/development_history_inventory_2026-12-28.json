@@ -282,6 +282,30 @@
     "GPU execution cannot recover missing history or determine unrecorded access scope; a successful development simulation does not authorize final-test access.",
     "No candidate final-test targets were parsed, no prediction or training was run, and the frozen protocol was not edited by this inventory."
   ],
+  "readiness_kernel_attempts": [
+    {
+      "execution_verified": false,
+      "kernel": "tooru4777/rna-reactivity-readiness-smoke",
+      "receipt": "gpu_smoke_attempt_v1_2026-12-28.json",
+      "scope": "Configured for V18 development cohort; actual access unknown from empty log.",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "version": 1
+    },
+    {
+      "access_classification_limit": "Existing streaming-parser access issue remains subject to the complete-history review; no independence clearance is implied.",
+      "cohort_data_sha256": "b22fa846f25f22bb096045abb9ee5706028e1f60d78cf751c6329bfb7410a89b",
+      "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+      "execution_verified": true,
+      "kernel": "tooru4777/rna-reactivity-readiness-smoke",
+      "membership": "verified same 1000-sequence V18 cohort",
+      "receipt": "gpu_smoke_attempt_v2_2026-12-28.json",
+      "retained_diagnostics_partition": "cv",
+      "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+      "status": "COMPLETE",
+      "test_result_rows": 0,
+      "version": 2
+    }
+  ],
   "scope": "Original kernel versions 1 through 18 plus three named local input files. The separate readiness-smoke kernel has its own attempt receipts and is not renumbered into this history.",
   "search_scope": "Existing known local original-kernel work, prior-review work, repository archives and documentation; no network output download in this inventory.",
   "supplemental_local_inputs": [

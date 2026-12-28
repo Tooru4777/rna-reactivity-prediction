@@ -30,8 +30,11 @@ The [final-test readiness review](docs/final_test_readiness_2026-12-21.md)
 lists the remaining recovery, implementation, and access-gate requirements,
 and separates the authorized development GPU simulation from formal testing.
 The [short research summary](docs/research_summary.md) and
-[completion goal](docs/completion_goal_2027-01-11.md) provide a compact reading
-path and the next measurable milestone.
+[completion record](docs/completion_goal_2027-01-11.md) provide a compact
+reading path and the milestone's acceptance evidence.
+That readiness milestone was delivered on 2026-12-28: the bounded 12-run GPU
+smoke passed [artifact validation](docs/gpu_smoke_v2_validation_2026-12-28.json).
+Independent final testing remains locked pending its documented prerequisites.
 
 ## Current V18 development evidence
 

@@ -3,8 +3,8 @@
 These are the portable Python/Kaggle commands and exact source revisions used
 in this workspace. Submission ran under isolated Kaggle CLI 2.2.5 in WSL;
 local verification used Anaconda Python with pandas 2.2.2. Absolute personal
-paths and credentials are omitted. Do not submit a replacement while the same
-version-2 job remains live; its status must be observed to a terminal state.
+paths and credentials are omitted. Version 2 is now COMPLETE and its actual
+outputs passed acceptance; no replacement or further retry is needed.
 
 ## Original bounded submissions
 
@@ -31,18 +31,19 @@ kaggle kernels status tooru4777/rna-reactivity-readiness-smoke
 kaggle kernels output tooru4777/rna-reactivity-readiness-smoke/2 -p outputs/readiness-smoke-v2 --file-pattern '[.](json|csv|log)$' --quiet
 ```
 
-When version 2 has completed and its outputs are available, use the new smoke
-validator from this PR:
+The following command was executed against the completed version-2 outputs:
 
 ```bash
 python experiments/validate_smoke_archive.py outputs/readiness-smoke-v2 --expected-commit d72bff2adb3604203f9e1a7a365099810b78cd0b --receipt outputs/readiness-smoke-v2-validation.json
 ```
 
-This command is an acceptance check to execute, not a claim it has passed. A
-receipt is created only after all checks pass and must use a new path. It checks
-artifact/runtime-reported source identity rather than rereading the full CSV.
+The command returned success. Its original score-free receipt is preserved in
+[the committed validation receipt](gpu_smoke_v2_validation_2026-12-28.json).
+A rerun must use a new receipt path because existing receipts are not
+overwritten. The check compares artifact/runtime-reported source identity
+rather than rereading the full CSV.
 
-The queued version's persisted source and metadata were retrieved with:
+Before execution, version 2's persisted source and metadata were retrieved with:
 
 ```bash
 kaggle kernels pull tooru4777/rna-reactivity-readiness-smoke/2 -p outputs/readiness-smoke-v2-source -m

@@ -16,7 +16,9 @@ final-test access or promise a completion date.
 **Independent final-test decision: NO-GO.** The historical-access review is
 incomplete and the independent execution components are not implemented. This
 decision does not negate the archived development results. The readiness-v1
-milestone itself remains in progress while GPU version 2 is queued.
+milestone is delivered on 2026-12-28: GPU version 2 completed and passed the
+declared smoke checks. This is completion of the readiness assessment, not
+completion of the independent final test.
 
 | Requirement | State | Evidence or next action |
 |---|---|---|
@@ -27,19 +29,21 @@ milestone itself remains in progress while GPU version 2 is queued.
 | Metadata-only new-cohort selector and complete exclusion receipts | MISSING | Implement the separate path and retain the specified directed-search evidence. |
 | Locked independent cohort and validated access gate | MISSING | Required execution-artifact hashes are still pending; keep the current hard lock. |
 | Fixed-checkpoint evaluator and specified primary bootstrap | MISSING | Verify a separate implementation on fixtures; do not enable the dormant retraining branch. |
-| GPU plumbing acceptance | WAITING | Version 1 was cancelled with an empty log; version 2 is a confirmed live queued job. No success is claimed. |
-| Reviewable package | VERIFIED, updating evidence | Draft PR #4 contains the report and summary; [recorded commands](execution_commands_2026-12-28.md) pin submissions and membership recovery. |
+| GPU plumbing acceptance | VERIFIED, non-reportable development smoke | Version 2 completed 12 one-epoch runs on T4 x2, matching V18 source/cohort fingerprints, with empty test results. See the [validator receipt](gpu_smoke_v2_validation_2026-12-28.json) and [execution receipt](gpu_smoke_attempt_v2_2026-12-28.json). Version 1's cancellation evidence is preserved. |
+| Reviewable package | VERIFIED, draft | Draft PR #4 contains the report and summary; [recorded commands](execution_commands_2026-12-28.md) pin submissions, recovery and actual smoke acceptance. |
 
-The next action is to finish or explicitly classify the remaining historical
-evidence, observe the existing GPU job, and scope the listed implementation
-gaps. Queueing alone is not a terminal failure and does not justify replacing
-the same live job. The [goal](completion_goal_2027-01-11.md) remains active.
+The next research action is to resolve or review the remaining historical
+evidence, then implement the listed independent-evaluation prerequisites.
+No additional GPU retry is needed. The [milestone completion record](completion_goal_2027-01-11.md)
+distinguishes the delivered readiness assessment from the still-locked formal
+evaluation.
 
 The consolidated local CPU suite now passes 207 tests, including the new
 metadata-only membership recovery and smoke-artifact validator. The OLD
-membership command was executed successfully against the actual downloaded
-ZIP; the smoke validator still requires completed GPU outputs. Test fixtures
-are not evidence that the queued GPU work has passed.
+membership command was executed against the actual downloaded ZIP; the smoke
+validator was then executed successfully against the completed GPU outputs.
+The actual artifact verification, rather than test fixtures alone, supports
+the smoke acceptance.
 
 ## Evidence already available
 
@@ -164,8 +168,8 @@ unequal cluster sizes, and distinct errors across seeds.
 
 Runtime and fixture work can proceed while history is recovered, but it cannot
 bypass the complete-history dependency or unlock a new cohort.
-Further archival retrieval is timeboxed to four hours of the remaining
-sixteen-hour planning allowance. Unrecovered evidence stays explicitly
+The readiness plan timeboxed archival retrieval to four hours within its
+sixteen-hour allowance. Unrecovered evidence stays explicitly
 unresolved after that timebox; it does not become clearance or a reduced
 definition of complete history.
 
@@ -180,8 +184,10 @@ preserves that distinction.
 
 Version 2 was submitted on 2026-12-28 as the first of at most two additional
 bounded attempts, using commit `d72bff2adb3604203f9e1a7a365099810b78cd0b` and
-the same 1,800-second limit. Its [submission receipt](gpu_smoke_attempt_v2_2026-12-28.json)
-is not a success certificate. Source discovery now probes only three known
+the same 1,800-second limit. It was observed `COMPLETE` at 13:24:54 UTC on
+2026-12-28 and its downloaded outputs passed the versioned smoke validator.
+Its [execution receipt](gpu_smoke_attempt_v2_2026-12-28.json) now records the
+actual allocation, output hashes and validation result. Source discovery probes only three known
 mount locations or an explicit `RNA_DATA_PATH`, and logs its start before
 discovery. This avoids recursively enumerating the large competition tree;
 it does not establish why version 1 was cancelled. The complete local CPU
@@ -191,8 +197,9 @@ The server-persisted version-2 source and metadata were also downloaded and
 checked against the exact pinned runner plus Linux-staged settings. The
 [submission verification receipt](gpu_smoke_v2_submission_verification_2026-12-28.json)
 records matching source bytes, private status, the requested T4 shape and the
-sole competition attachment. It verifies submission provenance only, not
-execution or actual GPU allocation. The same job remains under observation.
+sole competition attachment. That earlier receipt verifies submission
+provenance only; the later execution and validation receipts establish the
+bounded run's successful completion.
 
 The configured simulation is a
 non-reportable plumbing check using only the already-exposed 1,000-sequence
@@ -216,10 +223,28 @@ The helper now uses the supported accelerator parameter rather than patching
 an SDK constructor. Its staging and request contracts passed offline tests;
 the complete local CPU suite passed 168 tests before submission.
 
-Its receipt must record the executed commit, source/cohort/manifest fingerprints,
-runtime, requested and completed runs, GPU allocation, exit status, and actual
-test-access behavior. A successful smoke run would show that this development
-path executes in that runtime. It would not complete the exposure registry,
-validate a new independent cohort, certify the missing fixed-checkpoint
-evaluator/bootstrap, demonstrate convergence, or supply a final-test score.
-Completion status and any failures must be updated from actual run evidence.
+The accepted outputs contain the complete 12-run grid, only seed 42 and epoch
+1, 1,000 unique RNAs, 1,781 profiles, matching V18 source/cohort/frozen hashes,
+two actual Tesla T4 GPUs, and enabled DataParallel. Nine partition-labelled
+CSV artifacts contain CV rows only; test-result tables and test-score fields
+are empty. An independent recheck of error numerators/denominators and
+macro-sequence values agreed within approximately `1.3e-8`.
+
+The log has 238 events ending at 231.482 seconds from the execution origin and
+ends with the smoke audit passing and outputs ready. It has no detected fatal
+traceback/OOM marker. It does retain six dependency-conflict messages for
+other image packages, a non-deterministic attention warning, and syntax
+warnings. These caveats are recorded rather than described as a warning-free
+or clean-environment run.
+
+The smoke used Python 3.13.16 and Torch 2.11.0+cu130, whereas V18 archived
+Torch 2.10.0+cu128. It trained fresh one-epoch controls on known development
+data; it did not replay the three frozen final predictors. The V18 environment
+archive does not contain the newer model-details/structure-output fingerprints,
+so this smoke does not certify frozen-feature replay either. A validated
+fixed-checkpoint evaluator and feature/runtime provenance remain prerequisites.
+
+This successful bounded run establishes that the development plumbing executes
+in its recorded runtime. It does not complete exposure history, validate a new
+independent cohort, certify the missing fixed-checkpoint evaluator/bootstrap,
+demonstrate convergence, or supply a final-test score.

@@ -23,6 +23,11 @@ exclude padded and missing targets, distinguish prediction clipping during
 training from evaluation, and preserve data/version lineage. Historical OLD-data
 benchmarks remain separate from corrected-data experiments.
 
+A bounded GPU plumbing check subsequently completed twelve one-epoch runs on
+the existing development cohort using two T4 GPUs. Source/cohort fingerprints
+matched V18, all diagnostics were CV-only and test results were empty. This is
+engineering validation, not another performance headline or independent test.
+
 The model choice is frozen. If the prerequisites pass, the frozen evaluation
 plan specifies reusing three fixed V18 checkpoints against a train-only median
 baseline. Complete historical exposure
