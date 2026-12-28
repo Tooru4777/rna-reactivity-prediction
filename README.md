@@ -327,10 +327,11 @@ test discipline:
   implementation is dormant and is not permission to evaluate test targets.
 
 > **Version 13 protocol correction.** Version 13 contained a smoke branch that
-> would have evaluated test, but its downloaded execution log confirms that
-> the run failed at the P100 check (Kaggle allocated two T4 GPUs), before
-> repository checkout, manifest construction, or training. That run therefore
-> produced no test evaluation. The faulty branch has been removed. Formal
+> would have evaluated test. An earlier review recorded a P100 preflight
+> failure after allocation of two T4 GPUs, before repository checkout or
+> training. The original V13 log was not located in the current history audit,
+> so that historical report is not treated as newly verified execution evidence.
+> The faulty branch has been removed. Formal
 > evaluation still requires a frozen test excluded from model development.
 > Smoke and development may load
 > partition membership solely for split-integrity reporting, but they must not
@@ -454,8 +455,9 @@ docs/                        development journal
   external test set or RNA-family-aware benchmark.
 - MMseqs2 similarity clustering is an operational threshold definition, not a
   guarantee that every biologically related RNA family is separated.
-- Archived V10 seeds used different held-out partitions. Schema-v4 final runs
-  instead keep one frozen cluster membership across all optimisation seeds.
+- Archived V10 seeds used different held-out partitions. The pending final-test
+  protocol specifies one frozen new cohort across all three fixed checkpoints;
+  that formal evaluation has not been executed.
 - Source targets outside `[0, 1]` are retained and clipped for the competition
   metric; the archive reports their counts.
 - Repeated profiles give some sequences greater weight in nucleotide-weighted

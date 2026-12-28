@@ -3,7 +3,8 @@
 Audit date: 2026-12-21 (Asia/Taipei).
 
 This audit covers both `main`'s V9 archive and the V10/V17/V18 evidence already
-present in draft PR #3. Finding newer development runs changes the rerun
+present in PR #3, which was still a draft at the initial audit and was merged
+as `30aca6be255e25cbd3f6b799d8d1d51b6a7e00c5` on 2026-12-21. Finding newer development runs changes the rerun
 decision: an OLD-data result on `main` does not mean corrected-data training
 has never been performed.
 

@@ -1,6 +1,6 @@
 # RNA reactivity prediction: development summary
 
-This independent learning project studies nucleotide-level DMS and 2A3 chemical
+This self-directed learning project studies nucleotide-level DMS and 2A3 chemical
 reactivity using the Stanford Ribonanza dataset. Reactivity is informative about
 RNA structure; it is not a measured 3D structure or a direct assay of therapeutic
 efficacy.
@@ -23,8 +23,9 @@ exclude padded and missing targets, distinguish prediction clipping during
 training from evaluation, and preserve data/version lineage. Historical OLD-data
 benchmarks remain separate from corrected-data experiments.
 
-The model choice is frozen. Final evaluation will reuse three fixed V18
-checkpoints against a train-only median baseline. Complete historical exposure
+The model choice is frozen. If the prerequisites pass, the frozen evaluation
+plan specifies reusing three fixed V18 checkpoints against a train-only median
+baseline. Complete historical exposure
 review and a separate metadata-only cohort builder, access gate, evaluator,
 and specified cluster-bootstrap implementation remain prerequisites. The
 [readiness review](final_test_readiness_2026-12-21.md) records the evidence and

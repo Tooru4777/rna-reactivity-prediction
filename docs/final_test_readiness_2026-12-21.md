@@ -11,6 +11,36 @@ document records execution prerequisites for the
 question, checkpoints, thresholds, or success criterion. It does not authorize
 final-test access or promise a completion date.
 
+## Current decision and acceptance state
+
+**Independent final-test decision: NO-GO.** The historical-access review is
+incomplete and the independent execution components are not implemented. This
+decision does not negate the archived development results. The readiness-v1
+milestone itself remains in progress while GPU version 2 is queued.
+
+| Requirement | State | Evidence or next action |
+|---|---|---|
+| PR #3 merged | VERIFIED | Main merge `30aca6be255e25cbd3f6b799d8d1d51b6a7e00c5`. |
+| V9/V10 and V17/V18 full members preserved | VERIFIED, partial history only | Private membership hashes and the [recovery receipt](exposure_recovery_2026-12-21.json); [reproducible OLD recovery](old_membership_reproduction_2026-12-28.json). |
+| Every original kernel version inventoried | VERIFIED as an inventory, not clearance | [Version-by-version inventory](development_history_inventory_2026-12-28.json) covers V1–V18 and three local inputs. |
+| Complete reviewed exposure set E | MISSING | V2–V8 and V11–V16 remain unresolved; V4 members were reconstructed, but access classification still needs review. |
+| Metadata-only new-cohort selector and complete exclusion receipts | MISSING | Implement the separate path and retain the specified directed-search evidence. |
+| Locked independent cohort and validated access gate | MISSING | Required execution-artifact hashes are still pending; keep the current hard lock. |
+| Fixed-checkpoint evaluator and specified primary bootstrap | MISSING | Verify a separate implementation on fixtures; do not enable the dormant retraining branch. |
+| GPU plumbing acceptance | WAITING | Version 1 was cancelled with an empty log; version 2 is a confirmed live queued job. No success is claimed. |
+| Reviewable package | VERIFIED, updating evidence | Draft PR #4 contains the report and summary; [recorded commands](execution_commands_2026-12-28.md) pin submissions and membership recovery. |
+
+The next action is to finish or explicitly classify the remaining historical
+evidence, observe the existing GPU job, and scope the listed implementation
+gaps. Queueing alone is not a terminal failure and does not justify replacing
+the same live job. The [goal](completion_goal_2027-01-11.md) remains active.
+
+The consolidated local CPU suite now passes 207 tests, including the new
+metadata-only membership recovery and smoke-artifact validator. The OLD
+membership command was executed successfully against the actual downloaded
+ZIP; the smoke validator still requires completed GPU outputs. Test fixtures
+are not evidence that the queued GPU work has passed.
+
 ## Evidence already available
 
 | Item | Verified evidence | What it does not establish |
@@ -75,6 +105,13 @@ access criteria.
 
 Once every run is accounted for, freeze the deduplicated exposure set `E`, its
 per-sequence provenance, registry checksum, and sorted SHA-labelled FASTA.
+The [machine-readable inventory](development_history_inventory_2026-12-28.json)
+adds explicit classifications for every original version, including V1 and
+V11–V16. V4 membership was reconstructed from the first 1,000 OLD metadata
+rows: 974 eligible sequences/profiles and split counts 681/146/147 match its
+saved report. Its source/access lineage still requires review; this is not
+clearance of complete history.
+
 Completeness requires a recorded review decision, not just a non-empty file or
 the presence of V17/V18 membership.
 
@@ -158,9 +195,10 @@ V18 development cohort and its frozen development similarity manifest:
 - CV-only evaluation, `reportable=false`, and empty test-result tables;
 - fresh smoke outputs stored separately from the three selected V18 weights.
 
-The private kernel is
+Both attempts use the private kernel
 [`tooru4777/rna-reactivity-readiness-smoke`](https://www.kaggle.com/code/tooru4777/rna-reactivity-readiness-smoke),
-pinned to `e97b1f1ff1606c1e5d82ed6299c0716d8996b3f4`. The request specifies
+with version 1 pinned to `e97b1f1ff1606c1e5d82ed6299c0716d8996b3f4` and
+version 2 pinned to `d72bff2adb3604203f9e1a7a365099810b78cd0b`. Each request specifies
 `NvidiaTeslaT4` and a 1,800-second run limit. Submission used Kaggle CLI 2.2.5
 in an isolated environment; the legacy 1.7.4.5 environment was left unchanged.
 The helper now uses the supported accelerator parameter rather than patching
