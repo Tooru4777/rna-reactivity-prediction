@@ -62,6 +62,12 @@ OLD CSV is not available for this audit, so per-row flag changes and their
 effects have not been counted. The small earlier 1,000-row CSV slice cannot
 substitute for the full OLD source or the 1,000-sequence V9/V10 cohort.
 
+Subsequent work on the same date retrieved the official OLD file and recovered
+the complete V9/V10 sequence membership using metadata only. The original
+source audit above did not perform that recovery or compare OLD target values;
+its receipt is unchanged. See the [readiness review](final_test_readiness_2026-12-21.md)
+for the later membership evidence and the remaining incomplete history.
+
 ## Which experiments need training again?
 
 | Evidence | Decision for this change |

@@ -1,0 +1,46 @@
+{
+  "eligible_profiles_for_selected_sequences": 1820,
+  "expected_v9_v10_cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+  "limitations": [
+    "Source hash identifies this retrieval, not an originally recorded V9/V10 source-file hash.",
+    "A matching full sequence-set fingerprint recovers membership only, not historical training or target values.",
+    "Other historical runs and actual access scope still require complete-history review."
+  ],
+  "membership_matches": true,
+  "observed_cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+  "parsed_columns": [
+    "sequence",
+    "SN_filter"
+  ],
+  "partial_known_union": {
+    "cohort_sha256": "c73c23c53f78c842e371d1cce682bd83ed4fe574dc65057a87d5d3493348b324",
+    "final_test_access_allowed": false,
+    "history_complete": false,
+    "private_artifact_sha256": "d3d05e0684a1cfad48ae43056453fbc5235abbeb38710a97400f16d7645ce685",
+    "unique_sequences": 1941,
+    "unresolved_history": [
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "earlier local runs and access classification"
+    ]
+  },
+  "private_membership_sha256": "41b98bf51adef08bcf5fec24248a1a676871eb279c1c4b8e100876112bfe171b",
+  "reactivity_columns_parsed": false,
+  "recovery_date": "2026-12-21",
+  "sampler": "first-occurrence ordered eligible unique sequences; random.Random(42).sample(..., 1000)",
+  "source": "Kaggle stanford-ribonanza-rna-folding OLD/train_data.csv, newly retrieved",
+  "source_bytes": 2370449283,
+  "source_rows": 1643680,
+  "source_sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+  "unique_sequences": 1000,
+  "v17_v18_private_membership": {
+    "artifact_sha256": "665c18052ebe4fcf9b45367282de8194917299d4bdf6fe686cc02de7526b8bae",
+    "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+    "unique_sequences": 1000
+  }
+}

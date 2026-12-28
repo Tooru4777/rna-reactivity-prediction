@@ -1,0 +1,15 @@
+{
+  "bounded_retry_number": 1,
+  "kernel": "tooru4777/rna-reactivity-readiness-smoke",
+  "kernel_version": 2,
+  "observed_on": "2026-12-28 Asia/Taipei",
+  "remaining_bounded_retries": 1,
+  "requested_accelerator": "NvidiaTeslaT4",
+  "requested_timeout_seconds": 1800,
+  "scope": "Already exposed V18 cohort and frozen split; seed 42, one epoch, four controls and three splits; CV only.",
+  "status": "SUBMITTED",
+  "submitted_commit": "d72bff2adb3604203f9e1a7a365099810b78cd0b",
+  "successful_smoke": null,
+  "verified_complete_evaluations": 0,
+  "note": "Submission acceptance is not proof of GPU allocation, completed training or a passing smoke audit."
+}

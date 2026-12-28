@@ -26,6 +26,13 @@ Recomputing archived error totals checks saved arithmetic; replaying saved
 checkpoints checks evaluation; neither is a new training run. The frozen V18
 model choice and the locked final-test protocol remain in place.
 
+The [final-test readiness review](docs/final_test_readiness_2026-12-21.md)
+lists the remaining recovery, implementation, and access-gate requirements,
+and separates the authorized development GPU simulation from formal testing.
+The [short research summary](docs/research_summary.md) and
+[completion goal](docs/completion_goal_2027-01-11.md) provide a compact reading
+path and the next measurable milestone.
+
 ## Current V18 development evidence
 
 The completed extended-budget development study is archived in
@@ -405,11 +412,16 @@ python experiments/validate_development_archive.py results/kaggle-v18-df2d87b
    The helper pins the runner in a temporary staging directory and leaves the
    repository placeholder unchanged.
 
-The default submission mode is a non-reportable smoke test: 256 current-
-data sequences, one epoch, seed 42, all three split strategies, and four
+The default submission mode is a non-reportable smoke test: the existing
+1,000-sequence V18 development cohort and frozen manifest, one epoch, seed 42,
+all three split strategies, and four
 Transformer controls (sequence-only, real ViennaRNA, shuffled ViennaRNA, and
-zero structure channels). V17 and V18 have already completed development runs; inspect their evidence
-before scheduling another GPU run.
+zero structure channels). Use `--kernel-id owner/private-smoke-slug` to keep
+smoke outputs separate and `--timeout 1800` to bound the run. The runner probes
+only known competition mounts; other layouts require `RNA_DATA_PATH` rather
+than a recursive scan of the competition tree. V17 and V18 have already
+completed development runs; inspect their evidence before scheduling another
+GPU run.
 
 The archived run used Python 3.12.13, PyTorch 2.7.1 + CUDA 11.8, ViennaRNA
 features, and one Tesla P100 16 GB. New runs pin ViennaRNA 2.7.2, record exact

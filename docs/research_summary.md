@@ -1,0 +1,32 @@
+# RNA reactivity prediction: development summary
+
+This independent learning project studies nucleotide-level DMS and 2A3 chemical
+reactivity using the Stanford Ribonanza dataset. Reactivity is informative about
+RNA structure; it is not a measured 3D structure or a direct assay of therapeutic
+efficacy.
+
+The development question is whether predicted ViennaRNA secondary-structure
+features improve sequence-model predictions under audited validation splits.
+The corrected-source cohort contains 1,000 unique RNAs, 1,781 eligible profiles,
+and 176,351 measured targets. Source and complete cohort fingerprints were
+reconstructed and matched the V17/V18 archives.
+
+The V18 extended-budget experiment compares four variants across three training
+seeds and three split strategies. On the fixed similarity-clustered CV set,
+real ViennaRNA features achieved mean clipped MAE 0.204259, compared with
+0.220151 for Bi-LSTM, 0.228237 for zero structure channels, and 0.230184 for
+position-shuffled channels. These are development model-selection results;
+they are not independent-test estimates or proof of a biological mechanism.
+
+The main methodological lessons were to audit repeated-sequence overlap,
+exclude padded and missing targets, distinguish prediction clipping during
+training from evaluation, and preserve data/version lineage. Historical OLD-data
+benchmarks remain separate from corrected-data experiments.
+
+The model choice is frozen. Final evaluation will reuse three fixed V18
+checkpoints against a train-only median baseline. Complete historical exposure
+review and a separate metadata-only cohort builder, access gate, evaluator,
+and specified cluster-bootstrap implementation remain prerequisites. The
+[readiness review](final_test_readiness_2026-12-21.md) records the evidence and
+missing work; the [completion goal](completion_goal_2027-01-11.md) defines the
+next bounded milestone.
