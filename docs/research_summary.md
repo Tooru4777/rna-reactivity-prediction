@@ -32,7 +32,10 @@ The model choice is frozen. If the prerequisites pass, the frozen evaluation
 plan specifies reusing three fixed V18 checkpoints against a train-only median
 baseline. Complete historical exposure
 review and a separate metadata-only cohort builder, access gate, evaluator,
-and specified cluster-bootstrap implementation remain prerequisites. The
+and specified cluster-bootstrap implementation remain prerequisites. A tested
+metadata eligibility/profile-ordinal precursor is now implemented; it has not
+selected or certified a final cohort. The
 [readiness review](final_test_readiness_2026-12-21.md) records the evidence and
-missing work; the [completion goal](completion_goal_2027-01-11.md) defines the
-next bounded milestone.
+missing work; the [completion record](completion_goal_2027-01-11.md) documents
+the delivered readiness milestone. The [execution update](execution_progress_2026-12-29.md)
+records subsequent history recovery and implementation work.

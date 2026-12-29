@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-29",
+  "final_test_access_allowed": false,
+  "history_complete": false,
+  "kernel": "tooru4777/rna-reactivity-grouped-ablation",
+  "limits": [
+    "No target-output artifacts were downloaded, no new GPU job submitted, and no final cohort selected.",
+    "Existing history inventory is amended; original earlier receipts are retained.",
+    "Retrieved execution counts do not prove cohort identity. Empty logs remain unresolved."
+  ],
+  "records": [
+    {
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 2,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v2/rna-reactivity-grouped-ablation.log",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "log_events": 0,
+      "unresolved": true,
+      "version": 2
+    },
+    {
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 2,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v3/rna-reactivity-grouped-ablation.log",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "log_events": 0,
+      "unresolved": true,
+      "version": 3
+    },
+    {
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 12152,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v4/rna-reactivity-grouped-ablation.log",
+        "sha256": "ede1df2f2ff41cba45e8b1c0010d62ab995cbf587264e5b92aea4b931b3b22d4"
+      },
+      "log_events": 98,
+      "unresolved": true,
+      "version": 4
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 2742,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v5/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "3ee5861a5ed74752e8fa38a5855128f57ae7d92aa0db4eac921e731d8a143516"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 32193,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v5/rna-reactivity-grouped-ablation.log",
+        "sha256": "f527619f1f3e16c35c78e4606ce6b4671f1a20c0ce4f2b98269fcde4665bcd5d"
+      },
+      "log_events": 243,
+      "unresolved": true,
+      "version": 5
+    },
+    {
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 2,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v6/rna-reactivity-grouped-ablation.log",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "log_events": 0,
+      "unresolved": true,
+      "version": 6
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 2908,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v7/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "4e19e71bbac3a05c2b3da536d5aaccb242497859c62bd992c8b069d814bde826"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 73976,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v7/rna-reactivity-grouped-ablation.log",
+        "sha256": "c5f3f7d4f8acbf6aadc1d18e5df11a7ce064707b1510f5c96d4c332be6c47bd7"
+      },
+      "log_events": 595,
+      "logged_counts": {
+        "eligible_profiles": 1820,
+        "unique_sequences": 1000
+      },
+      "unresolved": true,
+      "version": 7
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 2937,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v8/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "14038e3d0aeddc1274669b02632963e0cf00e689d9abf3d462006b25161766e1"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 71799,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v8/rna-reactivity-grouped-ablation.log",
+        "sha256": "ad265edf12554751c1db5f119e7266ce3961928a3d4fce90a58177460655edf4"
+      },
+      "log_events": 571,
+      "logged_counts": {
+        "eligible_profiles": 1820,
+        "unique_sequences": 1000
+      },
+      "unresolved": true,
+      "version": 8
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 3437,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v11/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "0f412aa078737a8acf3d47cc6e00e5f66e1259e88a11d5f9eb01b57d99880258"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 12471,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v11/rna-reactivity-grouped-ablation.log",
+        "sha256": "cdec3bc02871245e8a0de63778456b6d1233a9c8d9389b5528217745629c8332"
+      },
+      "log_events": 70,
+      "reviewed_failure_stage": "logged_checkout_failure_before_runner",
+      "unresolved": false,
+      "version": 11
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 4482,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v12/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "31f78b02e6b9c823e71618378c883f1c10d9ca4821d274dac615160adb547a98"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 77778,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v12/rna-reactivity-grouped-ablation.log",
+        "sha256": "4d657e31f4a1db248bea73f16af12663bcee9e2d03531d729efe738fb4a5da42"
+      },
+      "log_events": 611,
+      "logged_checkout_commit": "8b18c2a2e797dfe8711452c1445db3decb20993e",
+      "logged_counts": {
+        "eligible_profiles": 1820,
+        "unique_sequences": 1000
+      },
+      "unresolved": true,
+      "version": 12
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 9425,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v13/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "32b4afbede67e016f67a34b8af80512b41e30ae0698b58a64a468b3d163a65e6"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 17922,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v13/rna-reactivity-grouped-ablation.log",
+        "sha256": "4a9b02238423ed70ae83c346e8cd104d35a6ef1d90ac7fd88d5287f8c68650cd"
+      },
+      "log_events": 111,
+      "reviewed_failure_stage": "logged_gpu_preflight_failure_before_checkout",
+      "unresolved": false,
+      "version": 13
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 12032,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v14/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "0fa01c2d5a81f7f21a0546edefc1bd32f03009f54431929706a423d27b31f4ca"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 1658,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v14/rna-reactivity-grouped-ablation.log",
+        "sha256": "9c7f5590f16d7feafc59c5a84cf258e49a18b9d766f9074a8f562d691a43f583"
+      },
+      "log_events": 13,
+      "reviewed_failure_stage": "logged_gpu_preflight_failure_before_checkout",
+      "unresolved": false,
+      "version": 14
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 12188,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v15/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "be05bee41441af00296a4eb69fbe86fa260e62c26d3f417fd7aabc7591a0c4ba"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 33369,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v15/rna-reactivity-grouped-ablation.log",
+        "sha256": "fa330ce1308734521751869cffe2b9df3258c6696e97305182dc66c5491e5b78"
+      },
+      "log_events": 250,
+      "logged_checkout_commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+      "logged_counts": {
+        "eligible_profiles": 445,
+        "unique_sequences": 256
+      },
+      "unresolved": true,
+      "version": 15
+    },
+    {
+      "entrypoint": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 14729,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v16/source/rna-reactivity-grouped-ablation.py",
+        "sha256": "a9cc0e92b59f41a03d46f07967a3418783586bfd68b1d6ab9547613543273fad"
+      },
+      "log": {
+        "basis": "version_specific_kaggle_retrieval",
+        "bytes": 15203,
+        "namespace": "repository",
+        "path": "outputs/history-recovery-v16/rna-reactivity-grouped-ablation.log",
+        "sha256": "2aa98f61dc39a900e0577fb70a3c5d32821deb17d42d8cd9eb81f76a008db8d9"
+      },
+      "log_events": 111,
+      "logged_checkout_commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+      "unresolved": true,
+      "version": 16
+    }
+  ],
+  "remaining_unresolved_versions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    15,
+    16
+  ],
+  "v4_source_crosschecks": [
+    {
+      "git_blob_sha256": "b88a9ca622a421c4503dac04e9679fef0da8bfd6e0233ff449ef342638fb8b56",
+      "matches_previously_saved_source": true,
+      "path": "src/data_pipeline_reactivity.py"
+    },
+    {
+      "git_blob_sha256": "3eae0246bc7d083b6f3799f86b573d3cfc0dc8816809589327022a6c916a201c",
+      "matches_previously_saved_source": true,
+      "path": "experiments/run_ablation.py"
+    },
+    {
+      "git_blob_sha256": "5af239ca274b22c4e45a49ada872fe829937089382f0afce6f6163647e127abc",
+      "matches_previously_saved_source": true,
+      "path": "src/splitting.py"
+    }
+  ]
+}

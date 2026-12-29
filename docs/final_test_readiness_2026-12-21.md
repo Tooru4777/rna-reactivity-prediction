@@ -3,6 +3,13 @@
 Review date: 2026-12-21 (Asia/Taipei).
 Status update: 2026-12-28 (Asia/Taipei).
 
+Follow-up, 2026-12-29: [execution update](execution_progress_2026-12-29.md).
+Version-specific logs/entrypoints now resolve the logged pre-run failures of
+V11/V13/V14; ten original-kernel versions and local access classifications remain
+unresolved. A metadata eligibility/ordinal precursor has fixture coverage, but
+no eligible final manifest has been created. Overall status remains NO-GO.
+Earlier dated evidence descriptions below are retained as audit history.
+
 **Status: execution remains locked.** The model choice and research design are
 already frozen; the complete exposure history, independent cohort, auditable
 search receipts, and protocol-specific evaluator are not yet complete. This

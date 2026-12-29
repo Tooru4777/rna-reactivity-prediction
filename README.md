@@ -332,8 +332,10 @@ test discipline:
 > **Version 13 protocol correction.** Version 13 contained a smoke branch that
 > would have evaluated test. An earlier review recorded a P100 preflight
 > failure after allocation of two T4 GPUs, before repository checkout or
-> training. The original V13 log was not located in the current history audit,
-> so that historical report is not treated as newly verified execution evidence.
+> training. The V13 log was subsequently retrieved on 2026-12-29 together
+> with its saved entrypoint; both confirm that preflight failure before checkout.
+> The [history follow-up](docs/history_followup_2026-12-29.json) records their
+> fingerprints. This conclusion covers that logged attempt only.
 > The faulty branch has been removed. Formal
 > evaluation still requires a frozen test excluded from model development.
 > Smoke and development may load
