@@ -18,6 +18,13 @@ from full-source incidental parsing and model fitting. See the
 [three-version review](v12_v15_v16_review_zh-TW.md). The known union remains 1,941
 RNAs and incomplete; global parser classification remains pending.
 
+Subsequent bounded backup search did not recover V16 originals. V5/V7/V8
+candidate metadata recipes reproduce reported counts, but missing original
+checkout/member fingerprints remain unresolved; four named local reports are
+now associated with two available fixture inputs. See the
+[remaining-history follow-up](remaining_history_followup_zh-TW.md). No candidate
+reconstruction is promoted to verified historical membership or final access.
+
 **Status: execution remains locked.** The model choice and research design are
 already frozen; the complete exposure history, independent cohort, auditable
 search receipts, and protocol-specific evaluator are not yet complete. This

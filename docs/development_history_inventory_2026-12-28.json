@@ -370,6 +370,20 @@
       "path": "outputs/history-recovery-v5/source/rna-reactivity-grouped-ablation.py",
       "sha256": "3ee5861a5ed74752e8fa38a5855128f57ae7d92aa0db4eac921e731d8a143516"
     },
+    "v5_followup_environment_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 150,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v5/artifacts/results/environment.json",
+      "sha256": "6f5542dd3a6a33ba76d8683c29a6984910d24074075a3ee3f3e3e958d30cc991"
+    },
+    "v5_followup_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 844,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v5/artifacts/results/split_report.json",
+      "sha256": "a9ac60c0733babc3b65bd734d92d69f72c2b8d3cd601ce3ddd6062d578eee7fd"
+    },
     "v5_log": {
       "basis": "existing_local_file_bytes",
       "bytes": 32193,
@@ -412,6 +426,20 @@
       "path": "outputs/history-recovery-v7/source/rna-reactivity-grouped-ablation.py",
       "sha256": "4e19e71bbac3a05c2b3da536d5aaccb242497859c62bd992c8b069d814bde826"
     },
+    "v7_followup_environment_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 246,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v7/artifacts/results/environment.json",
+      "sha256": "a9c0b05a18c424c32c00c76ee39cab6618784c5b19e31cfce5b5b2b379bfbfad"
+    },
+    "v7_followup_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2453,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v7/artifacts/results/split_report.json",
+      "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+    },
     "v7_log_retrieved_2026_12_29": {
       "basis": "version_specific_kaggle_retrieval",
       "bytes": 73976,
@@ -425,6 +453,20 @@
       "namespace": "repository",
       "path": "outputs/history-recovery-v8/source/rna-reactivity-grouped-ablation.py",
       "sha256": "14038e3d0aeddc1274669b02632963e0cf00e689d9abf3d462006b25161766e1"
+    },
+    "v8_followup_environment_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 243,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v8/artifacts/results/environment.json",
+      "sha256": "a567a0b44baaa7a60215dc30c1c1646e8d02802a6cd5776553494ecaf5e1d1be"
+    },
+    "v8_followup_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2453,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v8/artifacts/results/split_report.json",
+      "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
     },
     "v8_log_retrieved_2026_12_29": {
       "basis": "version_specific_kaggle_retrieval",
@@ -471,6 +513,7 @@
   "kernel": "tooru4777/rna-reactivity-grouped-ablation",
   "last_follow_up_date": "2026-12-29",
   "last_member_access_review": "v12_v15_v16_access_review_2026-12-29.json",
+  "last_remaining_history_followup": "remaining_history_followup_2026-12-29.json",
   "limitations": [
     "No raw RNA sequences, source rows, target values or personal absolute paths are published in this inventory.",
     "Original snapshot source hashes missing from historical runs are not retroactively supplied by hashes of new downloads.",
@@ -526,7 +569,7 @@
       "unresolved": true
     },
     {
-      "classification": "input_file_available_run_association_and_access_scope_unresolved",
+      "classification": "named_local_run_reports_linked_original_input_identity_and_access_scope_pending",
       "cohort_sha256": "0ad6d0eb4e75a45298c2ea8dc0bc785a8914ddf34f89a8225d5b5166faaede1e",
       "counts": {
         "experiment_type_rows": {
@@ -541,12 +584,20 @@
       ],
       "id": "local_12_sequence_smoke",
       "required_follow_up": [
-        "Register actual runs, usage and inspected-output scope; do not infer complete history from fixture names or confuse this input with another cohort."
+        "Recover original input/source fingerprints or contemporaneous execution provenance for the named local runs; filename/count agreement is insufficient. Classify parser, fitting and inspected-output scope."
       ],
+      "run_association_followup": {
+        "filename_association_verified": true,
+        "original_input_hash_recorded_by_run": false,
+        "receipt": "remaining_history_followup_2026-12-29.json",
+        "reports": [
+          "smoke_results/split_report.json"
+        ]
+      },
       "unresolved": true
     },
     {
-      "classification": "input_file_available_run_association_and_access_scope_unresolved",
+      "classification": "named_local_run_reports_linked_original_input_identity_and_access_scope_pending",
       "cohort_sha256": "e1bad35552dbbe1a23e134c46fbddfce3b3c37fbf8167875e86c20684d1b4527",
       "counts": {
         "experiment_type_rows": {
@@ -561,8 +612,18 @@
       ],
       "id": "local_20_sequence_paired_smoke",
       "required_follow_up": [
-        "Register actual runs, usage and inspected-output scope; do not infer complete history from fixture names or confuse this input with another cohort."
+        "Recover original input/source fingerprints or contemporaneous execution provenance for the named local runs; filename/count agreement is insufficient. Classify parser, fitting and inspected-output scope."
       ],
+      "run_association_followup": {
+        "filename_association_verified": true,
+        "original_input_hash_recorded_by_run": false,
+        "receipt": "remaining_history_followup_2026-12-29.json",
+        "reports": [
+          "paired_smoke_results/split_report.json",
+          "paired_smoke_results_v2/split_report.json",
+          "multiseed_smoke_results/split_report.json"
+        ]
+      },
       "unresolved": true
     }
   ],
@@ -674,6 +735,12 @@
     },
     {
       "actual_source_commit": null,
+      "candidate_reconstruction": {
+        "counts_match_archived_report": true,
+        "original_membership_verified": false,
+        "receipt": "v5_v7_v8_candidate_reconstruction_2026-12-29.json",
+        "recipe": "sample_before_quality"
+      },
       "candidate_sampler": "First-occurrence ordered unique sequences before quality filtering; random.Random(42).sample(..., 1000); then retain SN_filter == 1 profiles.",
       "candidate_sampler_verified_as_executed": false,
       "candidate_source_commit": "7c8ad3bda085b407ed81f605c3d366f214ad9625",
@@ -691,12 +758,14 @@
         "v5_candidate_ablation",
         "v5_candidate_config",
         "v5_log_retrieved_2026_12_29",
-        "v5_entrypoint_retrieved_2026_12_29"
+        "v5_entrypoint_retrieved_2026_12_29",
+        "v5_followup_environment_json",
+        "v5_followup_split_report_json"
       ],
-      "membership_status": "not_recovered",
+      "membership_status": "conditional_candidate_reconstructed_original_lineage_and_fingerprint_still_missing",
       "required_follow_up": [
-        "Recover version-specific source or checkout provenance and full input membership.",
-        "Metadata-only reconstruction using the candidate sampler may be checked against 309 sequences, 560 profiles and split counts, but count agreement alone cannot pin executed source or prove original membership."
+        "Recover the actual moving-branch checkout provenance and original complete member/source fingerprints. Candidate reconstruction and count agreement do not certify original members.",
+        "Classify source-wide target parsing and retained fitting/prediction usage against the actual executed code."
       ],
       "source_selection_observed": "OLD/train_data.csv; clone from a moving branch; exact checked-out commit absent from log",
       "unresolved": true,
@@ -723,6 +792,12 @@
     },
     {
       "actual_source_commit": null,
+      "candidate_reconstruction": {
+        "counts_match_archived_report": true,
+        "original_membership_verified": false,
+        "receipt": "v5_v7_v8_candidate_reconstruction_2026-12-29.json",
+        "recipe": "quality_before_sample"
+      },
       "classification": "execution_log_recovered_membership_and_access_scope_pending",
       "counts": {
         "eligible_profiles": 1820,
@@ -730,17 +805,26 @@
       },
       "evidence_ids": [
         "v7_log_retrieved_2026_12_29",
-        "v7_entrypoint_retrieved_2026_12_29"
+        "v7_entrypoint_retrieved_2026_12_29",
+        "v7_followup_environment_json",
+        "v7_followup_split_report_json"
       ],
-      "membership_status": "not_recovered",
+      "membership_status": "conditional_candidate_reconstructed_original_lineage_and_fingerprint_still_missing",
       "required_follow_up": [
-        "Recover complete members and original fingerprints/input lineage; count agreement alone is insufficient. Classify actual parsing, training and inspected output scope."
+        "Recover the actual moving-branch checkout provenance and original complete member/source fingerprints. Candidate reconstruction and count agreement do not certify original members.",
+        "Classify source-wide target parsing and retained fitting/prediction usage against the actual executed code."
       ],
       "unresolved": true,
       "version": 7
     },
     {
       "actual_source_commit": null,
+      "candidate_reconstruction": {
+        "counts_match_archived_report": true,
+        "original_membership_verified": false,
+        "receipt": "v5_v7_v8_candidate_reconstruction_2026-12-29.json",
+        "recipe": "quality_before_sample"
+      },
       "classification": "execution_log_recovered_membership_and_access_scope_pending",
       "counts": {
         "eligible_profiles": 1820,
@@ -748,11 +832,14 @@
       },
       "evidence_ids": [
         "v8_log_retrieved_2026_12_29",
-        "v8_entrypoint_retrieved_2026_12_29"
+        "v8_entrypoint_retrieved_2026_12_29",
+        "v8_followup_environment_json",
+        "v8_followup_split_report_json"
       ],
-      "membership_status": "not_recovered",
+      "membership_status": "conditional_candidate_reconstructed_original_lineage_and_fingerprint_still_missing",
       "required_follow_up": [
-        "Recover complete members and original fingerprints/input lineage; count agreement alone is insufficient. Classify actual parsing, training and inspected output scope."
+        "Recover the actual moving-branch checkout provenance and original complete member/source fingerprints. Candidate reconstruction and count agreement do not certify original members.",
+        "Classify source-wide target parsing and retained fitting/prediction usage against the actual executed code."
       ],
       "unresolved": true,
       "version": 8
@@ -933,6 +1020,7 @@
       },
       "access_scope_documented": true,
       "actual_source_commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+      "backup_search_receipt": "v16_backup_search_2026-12-29.json",
       "classification": "logged_similarity_audit_failure_membership_and_parser_scope_pending",
       "counts": {},
       "evidence_ids": [
@@ -942,8 +1030,8 @@
       "membership_recovered": false,
       "membership_status": "original_members_not_recovered_no_saved_manifest_or_original_source_hash",
       "required_follow_up": [
-        "Locate the original V16 temporary FASTA/cluster files or full member/source fingerprint metadata in a historical backup. A replay on the V18 source is conditional and cannot supply missing original evidence.",
-        "Resolve documented source-wide parser scope in the complete-history review."
+        "Retain unresolved after the named bounded local/WSL/connected-drive searches. Resume only if an original temporary artifact or contemporaneous member/source fingerprint backup becomes available.",
+        "Resolve documented source-wide parser scope in complete-history review."
       ],
       "unresolved": true,
       "version": 16

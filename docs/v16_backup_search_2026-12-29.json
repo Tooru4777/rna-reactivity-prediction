@@ -1,0 +1,115 @@
+{
+  "archive_scan": {
+    "matching_archive_files": 0,
+    "scope": "ZIP/TAR.GZ/TGZ filenames under the two identified RNA workspaces"
+  },
+  "connected_drive_searches": [
+    {
+      "query": "rna-reactivity",
+      "result_count": 0
+    },
+    {
+      "query": "similarity_split_manifest",
+      "result_count": 0
+    },
+    {
+      "query": "rna-mmseqs-work",
+      "result_count": 0
+    }
+  ],
+  "date": "2026-12-29",
+  "filename_patterns": [
+    "*v16*",
+    "*V16*",
+    "*rna*backup*",
+    "mmseqs_input.fasta",
+    "similarity_split_manifest.json",
+    "mmseqs_clusters_cluster.tsv"
+  ],
+  "final_test_access_allowed": false,
+  "limit": "No matching result in the named searches is not proof that no backup exists elsewhere.",
+  "manifest_candidates_inspected": [
+    {
+      "associated_run_commits": [
+        "9d904ff15892e7453dd5ccfba8366657c7a3a473"
+      ],
+      "bytes": 199491,
+      "establishes_original_v16_members": false,
+      "namespace": "historical_kernel_work",
+      "path": "rna-reactivity-prediction/results/kaggle-v17-9d904ff/similarity_split_manifest.json",
+      "sha256": "10fee861eb545bfb987b8331f878def188e5abe27e5908fed455c65bdc476fd2"
+    },
+    {
+      "associated_run_commits": [
+        "df2d87bd98ce8ad5b4e27766a98ad73cd5085ada"
+      ],
+      "bytes": 199491,
+      "establishes_original_v16_members": false,
+      "namespace": "historical_kernel_work",
+      "path": "rna-reactivity-prediction/results/kaggle-v18-df2d87b/similarity_split_manifest.json",
+      "sha256": "10fee861eb545bfb987b8331f878def188e5abe27e5908fed455c65bdc476fd2"
+    },
+    {
+      "associated_run_commits": [
+        "df2d87bd98ce8ad5b4e27766a98ad73cd5085ada"
+      ],
+      "bytes": 199491,
+      "establishes_original_v16_members": false,
+      "namespace": "prior_review_work",
+      "path": "kaggle-current-raw/results/similarity_split_manifest.json",
+      "sha256": "10fee861eb545bfb987b8331f878def188e5abe27e5908fed455c65bdc476fd2"
+    },
+    {
+      "associated_run_commits": [
+        "df2d87bd98ce8ad5b4e27766a98ad73cd5085ada"
+      ],
+      "bytes": 199491,
+      "establishes_original_v16_members": false,
+      "namespace": "prior_review_work",
+      "path": "kaggle-current-raw/similarity_split_manifest.json",
+      "sha256": "10fee861eb545bfb987b8331f878def188e5abe27e5908fed455c65bdc476fd2"
+    },
+    {
+      "associated_run_commits": [
+        "df2d87bd98ce8ad5b4e27766a98ad73cd5085ada"
+      ],
+      "bytes": 199491,
+      "establishes_original_v16_members": false,
+      "namespace": "prior_review_work",
+      "path": "v18-downloader-check/similarity_split_manifest.json",
+      "sha256": "10fee861eb545bfb987b8331f878def188e5abe27e5908fed455c65bdc476fd2"
+    }
+  ],
+  "next_evidence_needed": [
+    "Original V16 temporary FASTA or cluster files with provenance",
+    "A contemporaneous complete member/source fingerprint record or historical backup"
+  ],
+  "original_v16_members_recovered": false,
+  "original_v16_source_sha256_recovered": false,
+  "previous_version_specific_output_listing": {
+    "bytes": 436,
+    "namespace": "repository",
+    "path": "docs/v16_output_listing_2026-12-29.json",
+    "sha256": "97f87292de306079695b14d511991a72050c5bde7dbd02803730f2389163ad15"
+  },
+  "recorded_at_utc": "2026-12-29T10:31:01.991497+00:00",
+  "scope": "Bounded search for V16 original temporary artifacts or backups; not a universal storage audit.",
+  "searched_local_locations": [
+    "Documents and Downloads",
+    "Codex task temporary directory",
+    "Windows user temporary directory",
+    "Desktop and OneDrive",
+    "two identified original RNA workspaces"
+  ],
+  "status": "unresolved_after_bounded_search",
+  "wsl_search": {
+    "filename": "mmseqs_input.fasta",
+    "limit": "Some unrelated system service temporary directories denied enumeration; no claim of complete system coverage.",
+    "matching_user_files": 0,
+    "max_depth": 6,
+    "roots": [
+      "/tmp",
+      "/home/user"
+    ]
+  }
+}

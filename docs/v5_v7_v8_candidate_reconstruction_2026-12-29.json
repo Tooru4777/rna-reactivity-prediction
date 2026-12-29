@@ -1,0 +1,38 @@
+{
+  "candidates": {
+    "quality_before_sample": {
+      "candidate_cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+      "eligible_profiles": 1820,
+      "original_membership_verified": false,
+      "retained_unique_sequences": 1000,
+      "sampled_unique_sequences": 1000
+    },
+    "sample_before_quality": {
+      "candidate_cohort_sha256": "fabaa601f49e65b97accc271be0c8f1631ec476bbc50e856231705a52e13a607",
+      "eligible_profiles": 560,
+      "original_membership_verified": false,
+      "retained_unique_sequences": 309,
+      "sampled_unique_sequences": 1000
+    }
+  },
+  "final_test_access_allowed": false,
+  "history_complete": false,
+  "implementation_sha256": "2ecaf76f276e79c26a9e08e8b272c0ed30ebcfe0f8638abc7a83e355c41a44ad",
+  "limit": "Source verification identifies this reconstruction input, not an unrecorded historical snapshot. Neither matching counts nor matching a different run's cohort hash proves executed source lineage or original members.",
+  "original_membership_verified": false,
+  "original_source_snapshot_verified": false,
+  "parsed_columns": [
+    "sequence",
+    "SN_filter"
+  ],
+  "private_candidates_sha256": "a4047a37e11df9820dac7fc360731b9dc0fc23c870146067b14b20bc3e11dbf5",
+  "reactivity_columns_parsed": false,
+  "requested_unique_sequences": 1000,
+  "sample_seed": 42,
+  "schema_version": 1,
+  "source": {
+    "sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+    "size_bytes": 2370449283
+  },
+  "source_rows": 1643680
+}

@@ -1,0 +1,195 @@
+{
+  "candidate_members_not_added_to_verified_union": true,
+  "candidate_reconstruction": {
+    "bytes": 1530,
+    "namespace": "repository",
+    "path": "docs/v5_v7_v8_candidate_reconstruction_2026-12-29.json",
+    "sha256": "7407a13048709ec3dceae14355a5922cc8df32e0cdc645ec032c25801c6b78ef"
+  },
+  "date": "2026-12-29",
+  "final_test_access_allowed": false,
+  "history_complete": false,
+  "local_input_associations": [
+    {
+      "association": "Reports explicitly reference this filename; current bytes match the prior inventory. No original input hash or exact executed source was recorded by these reports.",
+      "current_input": {
+        "bytes": 800,
+        "namespace": "historical_kernel_work",
+        "path": "smoke_rna.csv",
+        "sha256": "b881922702e63077e67bf7590c5432f91b9a714d8101a783924d26d1c17d5289"
+      },
+      "input_id": "local_12_sequence_smoke",
+      "metadata_counts": {
+        "profiles": 12,
+        "unique_sequences": 12
+      },
+      "original_membership_verified": false,
+      "reactivity_columns_parsed": false,
+      "referencing_reports": [
+        {
+          "bytes": 420,
+          "namespace": "historical_kernel_work",
+          "path": "smoke_results/split_report.json",
+          "reported_profiles": 12,
+          "reported_unique_sequences": 12,
+          "requested_unique_sequences": null,
+          "sha256": "ec21f1c2f1db1eb7a5145209575b27320c34639a960f5803da8d26ded392ea7c",
+          "source_basename": "smoke_rna.csv"
+        }
+      ]
+    },
+    {
+      "association": "Reports explicitly reference this filename; current bytes match the prior inventory. No original input hash or exact executed source was recorded by these reports.",
+      "current_input": {
+        "bytes": 2284,
+        "namespace": "historical_kernel_work",
+        "path": "paired_smoke_rna.csv",
+        "sha256": "7dccc4b2fea5c47e3e677477b83b27e92ce36b853aee259626326a41c726a449"
+      },
+      "input_id": "local_20_sequence_paired_smoke",
+      "metadata_counts": {
+        "profiles": 40,
+        "unique_sequences": 20
+      },
+      "original_membership_verified": false,
+      "reactivity_columns_parsed": false,
+      "referencing_reports": [
+        {
+          "bytes": 827,
+          "namespace": "historical_kernel_work",
+          "path": "paired_smoke_results/split_report.json",
+          "reported_profiles": 20,
+          "reported_unique_sequences": 10,
+          "requested_unique_sequences": 10,
+          "sha256": "a0c84a16f623d450a55be2c4a62416cc55f10284358490caaca6649cfda3756d",
+          "source_basename": "paired_smoke_rna.csv"
+        },
+        {
+          "bytes": 827,
+          "namespace": "historical_kernel_work",
+          "path": "paired_smoke_results_v2/split_report.json",
+          "reported_profiles": 20,
+          "reported_unique_sequences": 10,
+          "requested_unique_sequences": 10,
+          "sha256": "a0c84a16f623d450a55be2c4a62416cc55f10284358490caaca6649cfda3756d",
+          "source_basename": "paired_smoke_rna.csv"
+        },
+        {
+          "bytes": 2365,
+          "namespace": "historical_kernel_work",
+          "path": "multiseed_smoke_results/split_report.json",
+          "reported_profiles": 20,
+          "reported_unique_sequences": 10,
+          "requested_unique_sequences": 10,
+          "sha256": "fe0374442a29cf70eb1f04e1c13893dac32899ced63a778ca18a0f7d8d1eed0b",
+          "source_basename": "paired_smoke_rna.csv"
+        }
+      ]
+    }
+  ],
+  "unresolved_original_kernel_versions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    15,
+    16
+  ],
+  "v16_backup_search": {
+    "bytes": 3952,
+    "namespace": "repository",
+    "path": "docs/v16_backup_search_2026-12-29.json",
+    "sha256": "a9c9e045ca9d3106595e4bae2e966d70270ac973a47aafb3c5e93b2110ac2936"
+  },
+  "verified_six_run_union_unchanged": 1941,
+  "version_followups": [
+    {
+      "candidate_recipe": "sample_before_quality",
+      "candidate_summary": {
+        "candidate_cohort_sha256": "fabaa601f49e65b97accc271be0c8f1631ec476bbc50e856231705a52e13a607",
+        "eligible_profiles": 560,
+        "original_membership_verified": false,
+        "retained_unique_sequences": 309,
+        "sampled_unique_sequences": 1000
+      },
+      "original_membership_verified": false,
+      "original_run_git_commit_saved_in_environment": false,
+      "original_run_manifest_retrieved": false,
+      "retrieved_metadata": [
+        {
+          "bytes": 150,
+          "namespace": "repository",
+          "path": "outputs/history-recovery-v5/artifacts/results/environment.json",
+          "sha256": "6f5542dd3a6a33ba76d8683c29a6984910d24074075a3ee3f3e3e958d30cc991"
+        },
+        {
+          "bytes": 844,
+          "namespace": "repository",
+          "path": "outputs/history-recovery-v5/artifacts/results/split_report.json",
+          "sha256": "a9ac60c0733babc3b65bd734d92d69f72c2b8d3cd601ce3ddd6062d578eee7fd"
+        }
+      ],
+      "version": 5
+    },
+    {
+      "candidate_recipe": "quality_before_sample",
+      "candidate_summary": {
+        "candidate_cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+        "eligible_profiles": 1820,
+        "original_membership_verified": false,
+        "retained_unique_sequences": 1000,
+        "sampled_unique_sequences": 1000
+      },
+      "original_membership_verified": false,
+      "original_run_git_commit_saved_in_environment": false,
+      "original_run_manifest_retrieved": false,
+      "retrieved_metadata": [
+        {
+          "bytes": 246,
+          "namespace": "repository",
+          "path": "outputs/history-recovery-v7/artifacts/results/environment.json",
+          "sha256": "a9c0b05a18c424c32c00c76ee39cab6618784c5b19e31cfce5b5b2b379bfbfad"
+        },
+        {
+          "bytes": 2453,
+          "namespace": "repository",
+          "path": "outputs/history-recovery-v7/artifacts/results/split_report.json",
+          "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+        }
+      ],
+      "version": 7
+    },
+    {
+      "candidate_recipe": "quality_before_sample",
+      "candidate_summary": {
+        "candidate_cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+        "eligible_profiles": 1820,
+        "original_membership_verified": false,
+        "retained_unique_sequences": 1000,
+        "sampled_unique_sequences": 1000
+      },
+      "original_membership_verified": false,
+      "original_run_git_commit_saved_in_environment": false,
+      "original_run_manifest_retrieved": false,
+      "retrieved_metadata": [
+        {
+          "bytes": 243,
+          "namespace": "repository",
+          "path": "outputs/history-recovery-v8/artifacts/results/environment.json",
+          "sha256": "a567a0b44baaa7a60215dc30c1c1646e8d02802a6cd5776553494ecaf5e1d1be"
+        },
+        {
+          "bytes": 2453,
+          "namespace": "repository",
+          "path": "outputs/history-recovery-v8/artifacts/results/split_report.json",
+          "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+        }
+      ],
+      "version": 8
+    }
+  ]
+}

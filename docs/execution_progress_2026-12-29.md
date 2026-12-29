@@ -60,6 +60,8 @@ python -m pytest tests/test_final_test_metadata.py tests/test_membership_recover
 
 ## 下一個可驗收任務
 
+再更新：V16 具名備份追查仍未找到原件，保留未決；已轉查 V5／V7／V8 並補上四份本機報告關聯，詳見[後續筆記](remaining_history_followup_zh-TW.md)。沒有新原始證據時，不再重複相同 V16 搜尋。
+
 更新：第 1 項已完成現有證據的補核。V12／V15 完整成員已核實，V16 原始成員仍無法從目前原件恢復；三版本存取表及新工具的 33 項相關測試見[補核筆記](v12_v15_v16_review_zh-TW.md)。接下來針對 V16 尋找原始備份，並處理全來源 parser 分類；下列原始待辦保留作為工作脈絡。
 
 1. 優先取回 V12、V15、V16 的 metadata 成員／原始指紋與相關 manifest，不下載評分 targets；與已知 cohort 逐一核對。V7／V8 與 V5 的 moving-branch lineage 仍須另查。
