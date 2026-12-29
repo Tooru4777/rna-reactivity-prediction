@@ -1,0 +1,27 @@
+{
+  "catalogue_role": "sequence-string lookup only, not historical quality flags or target values",
+  "catalogue_source": {
+    "sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+    "size_bytes": 2370449283
+  },
+  "cohort_sha256": "17bf6370bb4de533830bcf8dbe9b8593bdf2b3bd101aff5ad7a1669d4e3244b6",
+  "digest_set_sha256": "dc71ebdf2df5df2fd62c928babebbf655fe80686e5851b1914e5399c1b62138b",
+  "final_test_access_allowed": false,
+  "historical_profile_values_replayed": false,
+  "historical_reported_profiles": 445,
+  "historical_source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+  "history_complete": false,
+  "implementation_sha256": "895f13ba6daf43696e34171463787d0cbe7c3de4bedf188fd6408044acd246c7",
+  "membership_recovered": true,
+  "parsed_columns": [
+    "sequence"
+  ],
+  "private_membership_sha256": "914798a4f5dbd51c235be5013d5732d6cf6213156252be2ec0509733d91d49ad",
+  "reactivity_columns_parsed": false,
+  "reference_sha256": {
+    "run_manifest": "1ff764ca3356be49d22a99bc8d6f6bee4b6cf52bdeca4692329c857d0b3b5159",
+    "similarity_manifest": "1c893da520be33584182e8cbaca45af2dd3f9574a4ef2f2f996ecfee549249ba"
+  },
+  "schema_version": 1,
+  "unique_sequences": 256
+}

@@ -1,0 +1,12 @@
+{
+  "api": "list_kernel_session_output",
+  "files_downloaded": false,
+  "kaggle_cli_version": "2.2.5",
+  "kernel": "tooru4777/rna-reactivity-grouped-ablation",
+  "limit": "Successful current API listing does not establish whether unarchived temporary files existed during the historical run.",
+  "observed_at_utc": "2026-12-29T08:54:50.356070+00:00",
+  "output_files": [],
+  "pages": 1,
+  "pagination_complete": true,
+  "version": 16
+}

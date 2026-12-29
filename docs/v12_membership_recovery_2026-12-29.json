@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "results": {
+      "cohort_sha256": true,
+      "eligible_profiles": true,
+      "unique_sequences": true
+    }
+  },
+  "cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+  "eligible_profiles": 1820,
+  "final_test_access_allowed": false,
+  "history_complete": false,
+  "limits": [
+    "Source bytes identify this retrieval; absent historical source hashes are not retroactively verified.",
+    "This recovers membership and eligibility counts, not historical target values, model execution, or complete exposure history."
+  ],
+  "membership_recovered": true,
+  "parsed_columns": [
+    "sequence",
+    "SN_filter"
+  ],
+  "private_membership_sha256": "1a10333bedaf3b85ad2352b5db8ec0763db3fdc31c4d546b1442ac080917765b",
+  "reactivity_columns_parsed": false,
+  "recovery_implementation_sha256": "8ca34840426ce7916569b01167fe5c59c479d7a9f98b91fab2434cbe7cd08758",
+  "sample_seed": 42,
+  "sampler": "quality-eligible first-occurrence ordered unique sequences; random.Random(seed).sample",
+  "schema_version": 1,
+  "source": {
+    "sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+    "size_bytes": 2370449283
+  },
+  "source_rows": 1643680,
+  "unique_sequences": 1000
+}

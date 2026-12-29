@@ -1,0 +1,311 @@
+{
+  "date": "2026-12-29",
+  "final_test_access_allowed": false,
+  "history_complete": false,
+  "kernel": "tooru4777/rna-reactivity-grouped-ablation",
+  "known_union": {
+    "cohort_sha256": "c73c23c53f78c842e371d1cce682bd83ed4fe574dc65057a87d5d3493348b324",
+    "complete_exposure_set": false,
+    "scope": [
+      "V9",
+      "V10",
+      "V12",
+      "V15",
+      "V17",
+      "V18"
+    ],
+    "unique_sequences": 1941,
+    "v12_equals_v9_v10": true,
+    "v15_subset_of_v17_v18": true
+  },
+  "records": [
+    {
+      "access_scope": {
+        "execution": "Log confirms all three validation seeds and random/grouped runs completed; this is not an independent final test.",
+        "features": "Sequence features and ViennaRNA features constructed for retained profiles before split-specific loaders.",
+        "metadata_scan": "Full OLD source sequence/SN_filter scan.",
+        "retained_members": "1000 RNA; 1820 quality-eligible profiles, verified against original source and cohort hashes.",
+        "target_parsing": "Second full-source scan parses all columns before retaining sampled sequences; includes reactivity and reactivity_error, and unselected/discarded rows.",
+        "target_use": "Training, CV and historical held-out test evaluation, including baseline and saved error outputs. All retained members are development exposure."
+      },
+      "actual_source_commit": "8b18c2a2e797dfe8711452c1445db3decb20993e",
+      "code_evidence": [
+        {
+          "commit": "8b18c2a2e797dfe8711452c1445db3decb20993e",
+          "function_lines": {
+            "load_unique_sequence_subset": 38,
+            "resolve_ribonanza_train_data": 9
+          },
+          "path": "src/data_loading.py",
+          "sha256": "e1e57a58ba3f5e3fa139cf994c2772439d99a55d48e361098318373d28f9c63a"
+        },
+        {
+          "commit": "8b18c2a2e797dfe8711452c1445db3decb20993e",
+          "function_lines": {
+            "dependency_versions": 128,
+            "evaluate_checkpoint": 518,
+            "evaluate_experiment_mean_baseline": 191,
+            "fit_experiment_mean_baseline": 160,
+            "format_mean_std": 103,
+            "forward_padding_safe": 98,
+            "main": 636,
+            "padding_mask_from_features": 93,
+            "parse_args": 605,
+            "set_seed": 79,
+            "sha256_file": 108,
+            "sha256_frame": 117,
+            "train_variant": 402,
+            "write_artifact_checksums": 141,
+            "write_length_error_figure": 336,
+            "write_sequence_length_artifacts": 213,
+            "write_training_curves_figure": 295
+          },
+          "path": "experiments/run_ablation.py",
+          "sha256": "77bb6ca2a73004a5ec975058d337dc16911a7fd17507ab123e5bfdd738d84ac1"
+        },
+        {
+          "commit": "8b18c2a2e797dfe8711452c1445db3decb20993e",
+          "function_lines": {},
+          "path": "src/data_pipeline_reactivity.py",
+          "sha256": "f527f4c01a9935d404858a27baea8d0bbfa2708026158ad4a5266f853b895106"
+        }
+      ],
+      "membership_recovered": true,
+      "recovery_receipt": {
+        "bytes": 1244,
+        "path": "docs/v12_membership_recovery_2026-12-29.json",
+        "sha256": "a31209b4c23e2eb4e5c5c6bd5a47ffdcd763f35aad6d1c04ea52335ceb54999d"
+      },
+      "retained_unique_sequences": 1000,
+      "retrieved_artifacts": [
+        {
+          "bytes": 6015,
+          "path": "outputs/history-recovery-v12/artifacts/results/run_manifest.json",
+          "sha256": "e46ced18939706a1a298639720660067db22e92e96ed0bfea6e9dd672f515a24"
+        },
+        {
+          "bytes": 2453,
+          "path": "outputs/history-recovery-v12/artifacts/results/split_report.json",
+          "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+        }
+      ],
+      "version": 12
+    },
+    {
+      "access_scope": {
+        "execution": "Logged smoke audit passed; saved wrapper rejects nonempty test_results and test metrics. This does not mean held-out target metadata were untouched.",
+        "features": "MFE and structure-control features constructed on the retained cohort by the runner.",
+        "metadata_scan": "Full corrected source sequence/SN_filter scan.",
+        "retained_members": "256 RNA recovered from complete archived digest assignments; original manifests report 445 eligible profiles. Historical target/profile values were not replayed.",
+        "target_parsing": "Manifest builder and runner each scan permitted metadata/reactivity columns over the full source before filtering; reactivity_error columns are excluded by this loader.",
+        "target_use": "Finite-target counts across retained profiles weight cluster allocation before training. Training uses train; prediction/error diagnostics use CV. Smoke branch does not evaluate held-out test scores."
+      },
+      "actual_source_commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+      "code_evidence": [
+        {
+          "commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+          "function_lines": {
+            "_is_legacy_ribonanza_path": 10,
+            "_read_dtypes": 92,
+            "_training_columns": 66,
+            "load_unique_sequence_subset": 101,
+            "resolve_ribonanza_train_data": 15
+          },
+          "path": "src/data_loading.py",
+          "sha256": "a02a02c33b6b6a50f01df71893a247e27e484f3d10529a1827eb12e70b48c783"
+        },
+        {
+          "commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+          "function_lines": {
+            "dependency_versions": 170,
+            "evaluate_checkpoint": 568,
+            "evaluate_experiment_mean_baseline": 233,
+            "fit_experiment_mean_baseline": 202,
+            "format_mean_std": 130,
+            "forward_padding_safe": 125,
+            "main": 724,
+            "padding_mask_from_features": 120,
+            "parse_args": 662,
+            "set_seed": 106,
+            "sha256_file": 135,
+            "sha256_frame": 144,
+            "train_variant": 452,
+            "write_artifact_checksums": 183,
+            "write_length_error_figure": 378,
+            "write_sequence_length_artifacts": 255,
+            "write_training_curves_figure": 337
+          },
+          "path": "experiments/run_ablation.py",
+          "sha256": "65253a02ec7b8948c92b0a8cdb01871c8310bb947571472c5293b0f1fe024433"
+        },
+        {
+          "commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+          "function_lines": {},
+          "path": "src/data_pipeline_reactivity.py",
+          "sha256": "d4215fcaea1f9dd211356a8ed5e21ed0f6b0c08652ca7b9874492db808ba0e62"
+        },
+        {
+          "commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+          "function_lines": {
+            "main": 73,
+            "parse_args": 57,
+            "sha256_file": 26,
+            "valid_target_weights": 34
+          },
+          "path": "experiments/build_similarity_manifest.py",
+          "sha256": "58874983daeeda4bd6b1123558125c13979f0747feb04c1dd62ae482f3fa47ae"
+        },
+        {
+          "commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+          "function_lines": {
+            "_normalise_sequences": 30,
+            "_normalise_weights": 64,
+            "_parse_cluster_tsv": 135,
+            "_positive_weight": 50,
+            "_run_mmseqs_version": 120,
+            "_sha256_lines": 26,
+            "_write_digest_fasta": 114,
+            "audit_cross_partition_similarity": 175,
+            "build_mmseqs_manifest": 370,
+            "write_manifest_atomic": 528
+          },
+          "path": "src/mmseqs_clustering.py",
+          "sha256": "194308211cbc522b40ea5d8b162cfed436bb845d350947021f12105ad401d4da"
+        }
+      ],
+      "membership_recovered": true,
+      "recovery_receipt": {
+        "bytes": 1237,
+        "path": "docs/v15_membership_recovery_2026-12-29.json",
+        "sha256": "844bf2738fed353b86fa1038adadc2772cb125c777f46dc322fe3e5a8a36aa0b"
+      },
+      "retained_unique_sequences": 256,
+      "retrieved_artifacts": [
+        {
+          "bytes": 6766,
+          "path": "outputs/history-recovery-v15/artifacts/results/run_manifest.json",
+          "sha256": "1ff764ca3356be49d22a99bc8d6f6bee4b6cf52bdeca4692329c857d0b3b5159"
+        },
+        {
+          "bytes": 53018,
+          "path": "outputs/history-recovery-v15/artifacts/results/similarity_split_manifest.json",
+          "sha256": "1c893da520be33584182e8cbaca45af2dd3f9574a4ef2f2f996ecfee549249ba"
+        },
+        {
+          "bytes": 1702,
+          "path": "outputs/history-recovery-v15/artifacts/results/split_report.json",
+          "sha256": "8c4e19da15fbf03bca27c26356e80e3a1404c6568b912eed649575cca1556d04"
+        },
+        {
+          "bytes": 53018,
+          "path": "outputs/history-recovery-v15/artifacts/similarity_split_manifest.json",
+          "sha256": "1c893da520be33584182e8cbaca45af2dd3f9574a4ef2f2f996ecfee549249ba"
+        }
+      ],
+      "version": 15
+    },
+    {
+      "access_scope": {
+        "execution": "Original log reports cv_to_test qualifying hit; no manifest is written because write_manifest_atomic is after the failing audit. Current version-specific output API listing is empty.",
+        "features": "No neural-model or ViennaRNA feature construction by the runner; wrapper stops on the manifest-builder failure before invoking run_ablation.py.",
+        "metadata_scan": "Full source sequence/SN_filter scan in pinned manifest builder.",
+        "retained_members": "Requested 1000 sampled RNA, seed 42. No original saved member set or source hash was located; exact original membership remains unresolved.",
+        "target_parsing": "Full-source permitted reactivity columns are parsed before selection. Retained profiles feed valid_target_weights; finite-value counts weight cluster allocation.",
+        "target_use": "Observed failure inside cross-partition similarity audit proves execution passed target-weight calculation and cluster allocation. Not merely metadata-only access."
+      },
+      "actual_source_commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+      "code_evidence": [
+        {
+          "commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+          "function_lines": {
+            "_is_legacy_ribonanza_path": 10,
+            "_read_dtypes": 92,
+            "_training_columns": 66,
+            "load_unique_sequence_subset": 101,
+            "resolve_ribonanza_train_data": 15
+          },
+          "path": "src/data_loading.py",
+          "sha256": "a02a02c33b6b6a50f01df71893a247e27e484f3d10529a1827eb12e70b48c783"
+        },
+        {
+          "commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+          "function_lines": {
+            "dependency_versions": 170,
+            "evaluate_checkpoint": 568,
+            "evaluate_experiment_mean_baseline": 233,
+            "fit_experiment_mean_baseline": 202,
+            "format_mean_std": 130,
+            "forward_padding_safe": 125,
+            "main": 744,
+            "padding_mask_from_features": 120,
+            "parse_args": 682,
+            "set_seed": 106,
+            "sha256_file": 135,
+            "sha256_frame": 144,
+            "train_variant": 452,
+            "write_artifact_checksums": 183,
+            "write_length_error_figure": 378,
+            "write_sequence_length_artifacts": 255,
+            "write_training_curves_figure": 337
+          },
+          "path": "experiments/run_ablation.py",
+          "sha256": "6a02a7ec3af5400af070258784f94a660cad81e66b5b34a779bac1d9f1b2aca9"
+        },
+        {
+          "commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+          "function_lines": {},
+          "path": "src/data_pipeline_reactivity.py",
+          "sha256": "d4215fcaea1f9dd211356a8ed5e21ed0f6b0c08652ca7b9874492db808ba0e62"
+        },
+        {
+          "commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+          "function_lines": {
+            "main": 73,
+            "parse_args": 57,
+            "sha256_file": 26,
+            "valid_target_weights": 34
+          },
+          "path": "experiments/build_similarity_manifest.py",
+          "sha256": "58874983daeeda4bd6b1123558125c13979f0747feb04c1dd62ae482f3fa47ae"
+        },
+        {
+          "commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+          "function_lines": {
+            "_normalise_sequences": 30,
+            "_normalise_weights": 64,
+            "_parse_cluster_tsv": 135,
+            "_positive_weight": 50,
+            "_run_mmseqs_version": 120,
+            "_sha256_lines": 26,
+            "_write_digest_fasta": 114,
+            "audit_cross_partition_similarity": 175,
+            "build_mmseqs_manifest": 370,
+            "write_manifest_atomic": 528
+          },
+          "path": "src/mmseqs_clustering.py",
+          "sha256": "194308211cbc522b40ea5d8b162cfed436bb845d350947021f12105ad401d4da"
+        }
+      ],
+      "membership_recovered": false,
+      "output_listing": {
+        "bytes": 436,
+        "path": "docs/v16_output_listing_2026-12-29.json",
+        "sha256": "97f87292de306079695b14d511991a72050c5bde7dbd02803730f2389163ad15"
+      },
+      "partial_corroboration": {
+        "does_not_establish_full_membership": true,
+        "logged_truncated_digest_matches_in_v18": [
+          1,
+          1
+        ]
+      },
+      "retrieved_artifacts": [],
+      "version": 16
+    }
+  ],
+  "review_limits": [
+    "Per-run observed execution and code paths are classified; no human inspection history is invented.",
+    "Source-wide incidental parsing remains a global review item, separate from selected fitting/prediction members.",
+    "No new training, predictions, target parsing, final cohort selection or GPU job occurred during this recovery."
+  ]
+}

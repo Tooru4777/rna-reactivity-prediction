@@ -10,6 +10,14 @@ unresolved. A metadata eligibility/ordinal precursor has fixture coverage, but
 no eligible final manifest has been created. Overall status remains NO-GO.
 Earlier dated evidence descriptions below are retained as audit history.
 
+Further member/access review: V12's complete 1,000-member set matches V9/V10;
+V15's complete 256-member set is verified and is a subset of V18. V16's original
+full member set/source fingerprint remains unavailable. Pinned code and logs
+establish target-finiteness weighting before V15/V16 cluster allocation, separate
+from full-source incidental parsing and model fitting. See the
+[three-version review](v12_v15_v16_review_zh-TW.md). The known union remains 1,941
+RNAs and incomplete; global parser classification remains pending.
+
 **Status: execution remains locked.** The model choice and research design are
 already frozen; the complete exposure history, independent cohort, auditable
 search receipts, and protocol-specific evaluator are not yet complete. This

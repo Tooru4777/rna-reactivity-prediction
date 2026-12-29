@@ -90,6 +90,20 @@
       "path": "outputs/history-recovery-v11/rna-reactivity-grouped-ablation.log",
       "sha256": "cdec3bc02871245e8a0de63778456b6d1233a9c8d9389b5528217745629c8332"
     },
+    "v12_artifact_results_run_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 6015,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v12/artifacts/results/run_manifest.json",
+      "sha256": "e46ced18939706a1a298639720660067db22e92e96ed0bfea6e9dd672f515a24"
+    },
+    "v12_artifact_results_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2453,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v12/artifacts/results/split_report.json",
+      "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+    },
     "v12_entrypoint_retrieved_2026_12_29": {
       "basis": "version_specific_kaggle_retrieval",
       "bytes": 4482,
@@ -131,6 +145,34 @@
       "namespace": "repository",
       "path": "outputs/history-recovery-v14/rna-reactivity-grouped-ablation.log",
       "sha256": "9c7f5590f16d7feafc59c5a84cf258e49a18b9d766f9074a8f562d691a43f583"
+    },
+    "v15_artifact_results_run_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 6766,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/results/run_manifest.json",
+      "sha256": "1ff764ca3356be49d22a99bc8d6f6bee4b6cf52bdeca4692329c857d0b3b5159"
+    },
+    "v15_artifact_results_similarity_split_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 53018,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/results/similarity_split_manifest.json",
+      "sha256": "1c893da520be33584182e8cbaca45af2dd3f9574a4ef2f2f996ecfee549249ba"
+    },
+    "v15_artifact_results_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 1702,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/results/split_report.json",
+      "sha256": "8c4e19da15fbf03bca27c26356e80e3a1404c6568b912eed649575cca1556d04"
+    },
+    "v15_artifact_similarity_split_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 53018,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/similarity_split_manifest.json",
+      "sha256": "1c893da520be33584182e8cbaca45af2dd3f9574a4ef2f2f996ecfee549249ba"
     },
     "v15_entrypoint_retrieved_2026_12_29": {
       "basis": "version_specific_kaggle_retrieval",
@@ -428,6 +470,7 @@
   "inventory_schema_version": 1,
   "kernel": "tooru4777/rna-reactivity-grouped-ablation",
   "last_follow_up_date": "2026-12-29",
+  "last_member_access_review": "v12_v15_v16_access_review_2026-12-29.json",
   "limitations": [
     "No raw RNA sequences, source rows, target values or personal absolute paths are published in this inventory.",
     "Original snapshot source hashes missing from historical runs are not retroactively supplied by hashes of new downloads.",
@@ -783,20 +826,35 @@
       "version": 11
     },
     {
+      "access_scope": {
+        "execution": "Log confirms all three validation seeds and random/grouped runs completed; this is not an independent final test.",
+        "features": "Sequence features and ViennaRNA features constructed for retained profiles before split-specific loaders.",
+        "metadata_scan": "Full OLD source sequence/SN_filter scan.",
+        "retained_members": "1000 RNA; 1820 quality-eligible profiles, verified against original source and cohort hashes.",
+        "target_parsing": "Second full-source scan parses all columns before retaining sampled sequences; includes reactivity and reactivity_error, and unselected/discarded rows.",
+        "target_use": "Training, CV and historical held-out test evaluation, including baseline and saved error outputs. All retained members are development exposure."
+      },
+      "access_scope_documented": true,
       "actual_source_commit": "8b18c2a2e797dfe8711452c1445db3decb20993e",
-      "classification": "execution_log_recovered_membership_and_access_scope_pending",
+      "classification": "members_verified_access_stages_documented_global_parser_review_pending",
+      "cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
       "counts": {
         "eligible_profiles": 1820,
         "unique_sequences": 1000
       },
       "evidence_ids": [
         "v12_log_retrieved_2026_12_29",
-        "v12_entrypoint_retrieved_2026_12_29"
+        "v12_entrypoint_retrieved_2026_12_29",
+        "v12_artifact_results_run_manifest_json",
+        "v12_artifact_results_split_report_json"
       ],
-      "membership_status": "not_recovered",
+      "membership_receipt": "docs/v12_membership_recovery_2026-12-29.json",
+      "membership_recovered": true,
+      "membership_status": "full_sequence_membership_recovered_fingerprints_match",
       "required_follow_up": [
-        "Recover complete members and original fingerprints/input lineage; count agreement alone is insufficient. Classify actual parsing, training and inspected output scope."
+        "Resolve the documented source-wide incidental target parsing classification in the complete-history review; recovered selected members do not imply all parsed rows were fitted."
       ],
+      "source_sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
       "unresolved": true,
       "version": 12
     },
@@ -830,24 +888,50 @@
       "version": 14
     },
     {
+      "access_scope": {
+        "execution": "Logged smoke audit passed; saved wrapper rejects nonempty test_results and test metrics. This does not mean held-out target metadata were untouched.",
+        "features": "MFE and structure-control features constructed on the retained cohort by the runner.",
+        "metadata_scan": "Full corrected source sequence/SN_filter scan.",
+        "retained_members": "256 RNA recovered from complete archived digest assignments; original manifests report 445 eligible profiles. Historical target/profile values were not replayed.",
+        "target_parsing": "Manifest builder and runner each scan permitted metadata/reactivity columns over the full source before filtering; reactivity_error columns are excluded by this loader.",
+        "target_use": "Finite-target counts across retained profiles weight cluster allocation before training. Training uses train; prediction/error diagnostics use CV. Smoke branch does not evaluate held-out test scores."
+      },
+      "access_scope_documented": true,
       "actual_source_commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
-      "classification": "execution_log_recovered_membership_and_access_scope_pending",
+      "classification": "members_verified_access_stages_documented_global_parser_review_pending",
+      "cohort_sha256": "17bf6370bb4de533830bcf8dbe9b8593bdf2b3bd101aff5ad7a1669d4e3244b6",
       "counts": {
         "eligible_profiles": 445,
         "unique_sequences": 256
       },
       "evidence_ids": [
         "v15_log_retrieved_2026_12_29",
-        "v15_entrypoint_retrieved_2026_12_29"
+        "v15_entrypoint_retrieved_2026_12_29",
+        "v15_artifact_results_run_manifest_json",
+        "v15_artifact_results_similarity_split_manifest_json",
+        "v15_artifact_results_split_report_json",
+        "v15_artifact_similarity_split_manifest_json"
       ],
-      "membership_status": "not_recovered",
+      "membership_receipt": "docs/v15_membership_recovery_2026-12-29.json",
+      "membership_recovered": true,
+      "membership_status": "full_sequence_membership_recovered_fingerprints_match",
       "required_follow_up": [
-        "Recover complete members and original fingerprints/input lineage; count agreement alone is insufficient. Classify actual parsing, training and inspected output scope."
+        "Resolve the documented source-wide incidental target parsing classification in the complete-history review; recovered selected members do not imply all parsed rows were fitted."
       ],
+      "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
       "unresolved": true,
       "version": 15
     },
     {
+      "access_scope": {
+        "execution": "Original log reports cv_to_test qualifying hit; no manifest is written because write_manifest_atomic is after the failing audit. Current version-specific output API listing is empty.",
+        "features": "No neural-model or ViennaRNA feature construction by the runner; wrapper stops on the manifest-builder failure before invoking run_ablation.py.",
+        "metadata_scan": "Full source sequence/SN_filter scan in pinned manifest builder.",
+        "retained_members": "Requested 1000 sampled RNA, seed 42. No original saved member set or source hash was located; exact original membership remains unresolved.",
+        "target_parsing": "Full-source permitted reactivity columns are parsed before selection. Retained profiles feed valid_target_weights; finite-value counts weight cluster allocation.",
+        "target_use": "Observed failure inside cross-partition similarity audit proves execution passed target-weight calculation and cluster allocation. Not merely metadata-only access."
+      },
+      "access_scope_documented": true,
       "actual_source_commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
       "classification": "logged_similarity_audit_failure_membership_and_parser_scope_pending",
       "counts": {},
@@ -855,9 +939,11 @@
         "v16_log_retrieved_2026_12_29",
         "v16_entrypoint_retrieved_2026_12_29"
       ],
-      "membership_status": "not_recovered",
+      "membership_recovered": false,
+      "membership_status": "original_members_not_recovered_no_saved_manifest_or_original_source_hash",
       "required_follow_up": [
-        "Recover input/member fingerprints and audit artifacts; inspect the exact manifest-builder parser scope. Do not equate pre-training failure with no target parsing."
+        "Locate the original V16 temporary FASTA/cluster files or full member/source fingerprint metadata in a historical backup. A replay on the V18 source is conditional and cannot supply missing original evidence.",
+        "Resolve documented source-wide parser scope in the complete-history review."
       ],
       "unresolved": true,
       "version": 16
