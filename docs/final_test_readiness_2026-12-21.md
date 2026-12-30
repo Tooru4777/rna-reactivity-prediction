@@ -1,5 +1,13 @@
 # Independent final-test readiness
 
+Synthetic cluster update, 2026-12-30: [all-vs-all/components/singletons](synthetic_test_clusters_2026-12-30.md)
+now validates complete member rosters and the frozen trailing-LF cluster IDs.
+Pinned-tool execution kept the three selected synthetic RNAs as singletons and
+formed a separate three-member chain plus a singleton in the positive control.
+Six profile mappings and cross-platform cluster bytes match; 22 new tests passed.
+Legacy development IDs are unchanged. Formal floors, real cohort evidence,
+complete history, lock/gate and evaluation remain missing; status stays NO-GO.
+
 Further synthetic integration, 2026-12-30: [metadata/exclusion/ranking join](cohort_selection_fixture_2026-12-30.md)
 now anchors the full eligible pool to both search directions, unions exact and
 similarity exclusions, applies the frozen ranking prefix and preserves every

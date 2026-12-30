@@ -4,6 +4,16 @@
 
 目前重點是把已驗證的開發成果整理清楚，補足獨立測試的證據與程序，並能親自解釋研究決策。這份筆記供之後繼續實作、整理申請材料與回顧學習時使用。
 
+### 2026-12-30：合成群集與 singleton 驗證
+
+- [x] 完成固定參數 all-vs-all 收據與 connected components，包含未出現於 hits 的 singleton。
+- [x] 凍結 LF cluster ID 規則、順序／方向不變性與完整成員核對均已驗證；舊開發 ID 規則未改動。
+- [x] 實際搜尋得到入選 fixture 的 3 個 singleton；另一組正控制得到 3 成員群加 1 個 singleton。6 筆 profiles 與入選集合均完整保留。
+- [x] Linux／Windows 的群集與 profile mapping bytes 一致；新增 22 項測試，相關本機測試 116 項通過。
+- [ ] 下一步是正式 floor 的失敗行為及 lock 依賴驗證；歷史、正式 cohort 與存取 gate 未核定，正式測試維持 NO-GO。
+
+詳見[群集驗收筆記](synthetic_test_clusters_2026-12-30.md)。
+
 ### 2026-12-30：metadata、排除與固定排序串接
 
 - [x] 在合成資料接上來源驗證、完整候選池 FASTA pins、exact exclusion 與雙向命中聯集。

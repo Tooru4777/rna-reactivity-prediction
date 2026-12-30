@@ -33,6 +33,8 @@ def required_directions(stage):
     if stage == "boundary":
         parts = ("train", "cv", "test")
         return [("test", "development"), ("development", "test")] + [(a, b) for a in parts for b in parts if a != b]
+    if stage == "clustering":
+        return [("test", "test")]
     raise ValueError("Unknown search stage")
 
 
@@ -149,7 +151,7 @@ def _hits(data, queries, targets):
 
 
 def validate_bundle(bundle_path, *, expected_bundle_sha256, expected_fasta_hashes, tool_pin=FROZEN_TOOL):
-    """Validate an exclusion pair or all eight boundary directions.
+    """Validate exclusion, eight boundary directions, or test all-vs-all.
 
     A non-frozen tool_pin is useful only for synthetic unit fixtures and is
     explicitly identified in the result. No successful result authorizes access.
@@ -210,7 +212,7 @@ def validate_bundle(bundle_path, *, expected_bundle_sha256, expected_fasta_hashe
         raise ValueError("Incomplete search directions")
     seen, temp_paths = set(), set()
     output_paths = {version[name]["path"] for name in ("stdout", "stderr")}
-    results, ledger = [], []
+    results, ledger, within_test_hits = [], [], []
     for search in searches:
         if not isinstance(search, dict):
             raise ValueError("Invalid search record")
@@ -242,6 +244,12 @@ def validate_bundle(bundle_path, *, expected_bundle_sha256, expected_fasta_hashe
         if bundle["stage"] == "boundary" and hits:
             raise ValueError("Qualifying cross-boundary hit blocks evaluation")
         results.append({"query_role": query, "target_role": target, "hit_count": len(hits)})
+        if bundle["stage"] == "clustering":
+            within_test_hits.extend(vars(hit) for hit in hits)
+            continue
         for hit in hits:
             ledger.append({"direction": query + "_to_" + target, "candidate": hit.query if query == "candidates" else hit.target, "development": hit.target if query == "candidates" else hit.query, "fident": hit.fident, "qcov": hit.qcov, "tcov": hit.tcov, "alnlen": hit.alnlen, "qlen": hit.qlen, "tlen": hit.tlen, "reason": "returned_fixed_filter_hit"})
-    return {"schema_version": 1, "stage": bundle["stage"], "receipt_sha256": sha256(raw), "receipt_consistency_verified": True, "frozen_tool_pin_verified": tool_pin == FROZEN_TOOL, "directions": sorted(results, key=lambda r: (r["query_role"], r["target_role"])), "excluded_candidate_digests": sorted({r["candidate"] for r in ledger}), "exclusion_ledger": ledger, "history_complete": False, "final_test_access_allowed": False, "limit": "Artifact consistency is not execution authenticity, complete-history approval, a cohort lock, or an access gate."}
+    result = {"schema_version": 1, "stage": bundle["stage"], "receipt_sha256": sha256(raw), "receipt_consistency_verified": True, "frozen_tool_pin_verified": tool_pin == FROZEN_TOOL, "directions": sorted(results, key=lambda r: (r["query_role"], r["target_role"])), "excluded_candidate_digests": sorted({r["candidate"] for r in ledger}), "exclusion_ledger": ledger, "history_complete": False, "final_test_access_allowed": False, "limit": "Artifact consistency is not execution authenticity, complete-history approval, a cohort lock, or an access gate."}
+    if bundle["stage"] == "clustering":
+        result["within_test_hits"] = within_test_hits
+    return result

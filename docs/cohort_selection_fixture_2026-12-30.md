@@ -47,3 +47,5 @@ python -m pytest tests/test_cohort_selection_fixture.py tests/test_final_test_se
 結果固定標示 `history_complete=false`、`formal_size_and_cluster_floors_checked=false`、`eligible_final_manifest_created=false`、`final_test_access_allowed=false`。本輪沒有驗證真實完整 E、正式 1,000 條與 assay floor，沒有正式 member manifest、cluster assignments 或解鎖。
 
 metadata、FASTA、TSV 及 ledger 目前仍按小型資料在記憶體處理，沒有全量效能保證。下一步是在合成資料驗證 all-vs-all hits 的 connected components 與 singleton；canonical cluster ID 須依凍結協定，對排序後每個 member digest 各加 LF 再計算 SHA。之後才能串接 cluster floor／lock 與完整依賴驗證。固定權重 evaluator 與指定 bootstrap 也仍未完成。
+
+同日後續：上述 all-vs-all、connected components 與 singleton 已完成合成驗收，且六筆 profiles 均保留，見[群集筆記](synthetic_test_clusters_2026-12-30.md)。正式 floor／lock 與完整歷史依然未核定。
