@@ -4,6 +4,16 @@
 
 目前重點是把已驗證的開發成果整理清楚，補足獨立測試的證據與程序，並能親自解釋研究決策。這份筆記供之後繼續實作、整理申請材料與回顧學習時使用。
 
+### 2026-12-30：metadata、排除與固定排序串接
+
+- [x] 在合成資料接上來源驗證、完整候選池 FASTA pins、exact exclusion 與雙向命中聯集。
+- [x] 使用凍結排序 prefix，保留入選 RNA 的全部合格 profiles 與原始列位置，包括重複 ID／assay。
+- [x] 凍結 MMseqs2 實際兩方向搜尋後，入選 3 條合成 RNA、6 筆 profiles；Linux／Windows selection bytes 完全相同。
+- [x] 新增 15 項測試，相關本機測試 73 項通過。
+- [ ] 下一步是合成 all-vs-all hits 的 canonical clusters／singleton。正式 floor、lock／gate、歷史核定及 evaluator 仍缺，正式測試維持 NO-GO。
+
+詳見[串接驗收筆記](cohort_selection_fixture_2026-12-30.md)。
+
 ### 2026-12-30：雙向搜尋收據工程驗證
 
 - [x] 完成排除的兩方向，以及邊界稽核的八方向收據契約；缺件、指紋／參數不符、命令失敗、逾時、異常 TSV 與邊界 hit 都停止。

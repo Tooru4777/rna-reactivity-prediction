@@ -45,3 +45,5 @@ python -m pytest tests/test_final_test_search_receipts.py tests/test_final_test_
 目前驗證器按 artifact 讀入記憶體；僅驗證小型合成資料，沒有全量記憶體或執行時間保證。整合大候選池前仍需評估原始 TSV 的規模與串流處理。
 
 下一個可驗收工程任務是在合成資料上串接 metadata 資格、exact exclusion 與雙向 ledger，核對固定排序及 profile ordinal 保留，再補 canonical test clusters。真實歷史未核定前，不產生 eligible final-test manifest，也不解除 `final-eval` 鎖定。V16 仍待新的原件，沒有重複先前相同的備份搜尋。
+
+同日後續：上述 metadata／排除／排序／ordinal 串接已完成合成驗收，見[串接筆記](cohort_selection_fixture_2026-12-30.md)；canonical clusters 與正式流程依賴仍待補齊。

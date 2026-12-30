@@ -1,5 +1,13 @@
 # Independent final-test readiness
 
+Further synthetic integration, 2026-12-30: [metadata/exclusion/ranking join](cohort_selection_fixture_2026-12-30.md)
+now anchors the full eligible pool to both search directions, unions exact and
+similarity exclusions, applies the frozen ranking prefix and preserves every
+selected eligible profile/ordinal. Pinned-tool execution and cross-platform JSON
+replay passed on an internally generated fixture; 15 new tests passed. This is
+not a real final cohort: formal sample/assay/cluster floors, complete history,
+lock/gate and evaluation remain missing.
+
 Implementation update, 2026-12-30: a [search-receipt contract](search_receipt_contract_2026-12-30.md)
 now revalidates pinned tools, exact argv, artifacts, the exclusion pair and all
 eight boundary directions. Final-code execution on three synthetic RNAs passed
