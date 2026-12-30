@@ -43,3 +43,5 @@ python -m pytest tests/test_synthetic_test_clusters.py tests/test_cohort_selecti
 結果固定為 `history_complete=false`、`formal_size_and_cluster_floors_checked=false`、`eligible_final_manifest_created=false`、`final_test_access_allowed=false`。3 群或 2 群都不能算通過正式最低 100 群的要求，也不能用小型 fixture 取代正式 1,000 條與 assay floor。沒有建立真正的獨立 cohort、lock、存取 gate、模型評估或 bootstrap。
 
 目前仍是記憶體內的小型工程驗證，未認證全量效能。下一步可驗證正式樣本／assay／cluster 最低門檻的失敗行為與鎖定依賴；歷史缺件沒有新原件時保留未決，不再重複相同備份搜尋。
+
+同日後續：上述數字門檻與 cohort lock 依賴已完成合成演練，見[門檻／gate 筆記](synthetic_lock_gate_2026-12-30.md)；正式存取仍拒絕，真實歷史與模型／feature／evaluator 依賴沒有自動核定。

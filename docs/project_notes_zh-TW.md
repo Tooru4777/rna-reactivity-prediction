@@ -4,6 +4,16 @@
 
 目前重點是把已驗證的開發成果整理清楚，補足獨立測試的證據與程序，並能親自解釋研究決策。這份筆記供之後繼續實作、整理申請材料與回顧學習時使用。
 
+### 2026-12-30：正式數字門檻與 lock／gate 合成演練
+
+- [x] 驗證恰好 1,000 條 RNA、各 assay 至少 100 條不同 RNA、至少 100 群；重複 profiles 不會灌大 assay 計數。
+- [x] 完成十個 cohort artifacts 的 lock 依賴檢查，從原始證據重播 selection／clusters／boundary；缺件或改變即停止。
+- [x] 最終實跑 11 個凍結參數搜尋，正合成案例通過；history 未核定與正式存取請求均被拒絕。Windows／Linux 結果 bytes 一致。
+- [x] 新增 52 項測試，相關本機測試 168 項通過；開發失敗原件保留。
+- [ ] 這不是正式 gate；模型／feature、target schema、計分及 bootstrap 依賴仍缺，真實歷史未核定，正式測試維持 NO-GO。
+
+詳見[門檻與依賴驗收筆記](synthetic_lock_gate_2026-12-30.md)。
+
 ### 2026-12-30：合成群集與 singleton 驗證
 
 - [x] 完成固定參數 all-vs-all 收據與 connected components，包含未出現於 hits 的 singleton。

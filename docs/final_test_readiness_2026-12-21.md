@@ -1,5 +1,13 @@
 # Independent final-test readiness
 
+Synthetic floor/dependency rehearsal, 2026-12-30: [numeric floors and cohort lock](synthetic_lock_gate_2026-12-30.md)
+now recomputes the exact 1,000-RNA, per-assay unique-RNA and cluster floors, hashes
+ten required artifacts/dependency edges, and replays raw selection/cluster/boundary
+evidence. A generated fixture passed eleven pinned-tool searches and Windows
+revalidation; unresolved fixture history and formal-access requests were rejected.
+52 new tests passed. This is not a production gate or real-history approval;
+model/feature dependencies, target schema, evaluator and bootstrap remain pending.
+
 Synthetic cluster update, 2026-12-30: [all-vs-all/components/singletons](synthetic_test_clusters_2026-12-30.md)
 now validates complete member rosters and the frozen trailing-LF cluster IDs.
 Pinned-tool execution kept the three selected synthetic RNAs as singletons and
@@ -72,7 +80,7 @@ completion of the independent final test.
 | Every original kernel version inventoried | VERIFIED as an inventory, not clearance | [Version-by-version inventory](development_history_inventory_2026-12-28.json) covers V1–V18 and three local inputs. |
 | Complete reviewed exposure set E | MISSING | V2/V3/V4/V5/V6/V7/V8/V12/V15/V16 and local/parser classifications remain unresolved; recovered members alone do not establish complete history. |
 | Metadata-only new-cohort selector and complete exclusion receipts | PARTIAL implementation; formal evidence MISSING | Metadata eligibility/ordinals and a synthetic-tested search-receipt contract exist. Complete reviewed-history integration, actual cohort evidence and selection remain missing. |
-| Locked independent cohort and validated access gate | MISSING | Required execution-artifact hashes are still pending; keep the current hard lock. |
+| Locked independent cohort and validated access gate | PARTIAL synthetic rehearsal; formal gate MISSING | Cohort dependency/numeric-floor checks are tested on generated data. Real history/source approval, model/feature dependencies and production access remain unverified; keep the hard lock. |
 | Fixed-checkpoint evaluator and specified primary bootstrap | MISSING | Verify a separate implementation on fixtures; do not enable the dormant retraining branch. |
 | GPU plumbing acceptance | VERIFIED, non-reportable development smoke | Version 2 completed 12 one-epoch runs on T4 x2, matching V18 source/cohort fingerprints, with empty test results. See the [validator receipt](gpu_smoke_v2_validation_2026-12-28.json) and [execution receipt](gpu_smoke_attempt_v2_2026-12-28.json). Version 1's cancellation evidence is preserved. |
 | Reviewable package | VERIFIED, draft | Draft PR #4 contains the report and summary; [recorded commands](execution_commands_2026-12-28.md) pin submissions, recovery and actual smoke acceptance. |
