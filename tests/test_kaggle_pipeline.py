@@ -58,7 +58,7 @@ def test_missing_competition_data_has_clear_error(tmp_path):
         find_competition_input(tmp_path)
 
 
-@pytest.mark.parametrize("second_folder", ["copy", "stanford-ribonanza-rna-folding/copy"])
+@pytest.mark.parametrize("second_folder", ["", "competitions/stanford-ribonanza-rna-folding"])
 def test_runner_rejects_multiple_non_old_sources(tmp_path, second_folder):
     official = tmp_path / "stanford-ribonanza-rna-folding" / "train_data.csv"
     alternative = tmp_path / second_folder / "train_data.csv"
@@ -68,6 +68,74 @@ def test_runner_rejects_multiple_non_old_sources(tmp_path, second_folder):
 
     with pytest.raises(FileNotFoundError, match="Could not uniquely locate"):
         find_competition_input(tmp_path)
+
+
+@pytest.mark.parametrize("mount", [
+    "", "stanford-ribonanza-rna-folding", "competitions/stanford-ribonanza-rna-folding",
+])
+def test_source_discovery_checks_conventional_mounts_without_globbing(tmp_path, monkeypatch, mount):
+    source = tmp_path / mount / "train_data.csv"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.touch()
+    bulk = tmp_path / "stanford-ribonanza-rna-folding" / "Ribonanza_bpp_matrices" / "nested"
+    bulk.mkdir(parents=True)
+    (bulk / "train_data.csv").touch()
+
+    def forbidden_traversal(*args, **kwargs):
+        pytest.fail("Source discovery must not enumerate the competition file tree")
+
+    monkeypatch.setattr(Path, "rglob", forbidden_traversal)
+    monkeypatch.setattr(Path, "glob", forbidden_traversal)
+    monkeypatch.setattr(Path, "iterdir", forbidden_traversal)
+    assert find_competition_input(tmp_path) == source
+
+
+def test_unconventional_layout_requires_explicit_source_path(tmp_path):
+    source = tmp_path / "custom-dataset" / "nested" / "train_data.csv"
+    source.parent.mkdir(parents=True)
+    source.touch()
+
+    with pytest.raises(FileNotFoundError, match="Other subdirectories are not searched"):
+        find_competition_input(tmp_path)
+    assert find_competition_input(tmp_path, data_path=source) == source.resolve()
+
+
+def test_explicit_source_resolves_ambiguous_mounts_without_substitution(tmp_path):
+    first = tmp_path / "train_data.csv"
+    second = tmp_path / "stanford-ribonanza-rna-folding" / "train_data.csv"
+    second.parent.mkdir()
+    first.touch()
+    second.touch()
+
+    assert find_competition_input(tmp_path, data_path=second) == second.resolve()
+    with pytest.raises(FileNotFoundError, match="RNA_DATA_PATH is not an existing file"):
+        find_competition_input(tmp_path, data_path=tmp_path / "missing.csv")
+
+
+@pytest.mark.parametrize("old_directory", ["OLD", "old"])
+def test_explicit_old_source_never_falls_back_to_current(tmp_path, old_directory):
+    current = tmp_path / "train_data.csv"
+    legacy = tmp_path / old_directory / "train_data.csv"
+    legacy.parent.mkdir()
+    current.touch()
+    legacy.touch()
+
+    with pytest.raises(FileNotFoundError, match="RNA_DATA_PATH points to superseded OLD"):
+        find_competition_input(tmp_path, data_path=legacy)
+
+
+def test_main_logs_discovery_before_lookup_and_passes_override(monkeypatch, capsys, tmp_path):
+    source = tmp_path / "selected.csv"
+    monkeypatch.setenv("RNA_DATA_PATH", str(source))
+
+    def stop_after_discovery(*, data_path):
+        assert "Stage: source discovery" in capsys.readouterr().out
+        assert data_path == str(source)
+        raise FileNotFoundError("stop before GPU and dependencies")
+
+    monkeypatch.setattr(gpu_ablation, "find_competition_input", stop_after_discovery)
+    with pytest.raises(FileNotFoundError, match="stop before GPU and dependencies"):
+        gpu_ablation.main()
 
 
 def test_checkout_repository_uses_branch_clone(monkeypatch, tmp_path):

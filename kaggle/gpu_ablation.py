@@ -219,30 +219,76 @@ def checkout_repository(repository=REPOSITORY, repository_ref=REPOSITORY_REF,
     return resolved_commit
 
 
-def find_competition_input(root=KAGGLE_INPUT_ROOT):
-    """Find the corrected train_data.csv while rejecting superseded OLD data."""
-    candidates = sorted(
-        path for path in root.rglob("train_data.csv") if path.is_file()
-    ) if root.is_dir() else []
+def _is_legacy_source(path):
+    """Reject OLD paths, including a link that resolves into an OLD directory."""
+    return any(
+        part.casefold() == "old"
+        for candidate in (path, path.resolve())
+        for part in candidate.parts
+    )
+
+
+def find_competition_input(root=KAGGLE_INPUT_ROOT, data_path=None):
+    """Find one source with a fixed number of file checks and no tree traversal.
+
+    Automatic discovery checks only train_data.csv directly under root,
+    root/stanford-ribonanza-rna-folding, and
+    root/competitions/stanford-ribonanza-rna-folding. OLD/train_data.csv below
+    these same mounts is checked only to explain legacy-only failures. Other
+    layouts require an explicit RNA_DATA_PATH (passed here as data_path).
+    Missing or OLD overrides fail; discovery never substitutes another file.
+    Source-byte and frozen-cohort checks still run in the training entrypoint.
+    """
+    if data_path is not None:
+        requested = Path(data_path).expanduser()
+        if not requested.is_file():
+            raise FileNotFoundError(
+                f"RNA_DATA_PATH is not an existing file: {requested}. "
+                "No alternative source will be selected."
+            )
+        if _is_legacy_source(requested):
+            raise FileNotFoundError(
+                f"RNA_DATA_PATH points to superseded OLD data: {requested}; "
+                "provide the corrected competition source."
+            )
+        return requested.resolve()
+
+    root = Path(root)
+    mounts = (
+        root,
+        root / "stanford-ribonanza-rna-folding",
+        root / "competitions" / "stanford-ribonanza-rna-folding",
+    )
+    checked = [mount / "train_data.csv" for mount in mounts]
+    candidates = [path for path in checked if path.is_file()]
     current_candidates = [
         path for path in candidates
-        if not any(part.casefold() == "old" for part in path.parts)
+        if not _is_legacy_source(path)
     ]
     if len(current_candidates) == 1:
         return current_candidates[0]
-    if not current_candidates and candidates:
+    legacy_candidates = [path for path in candidates if _is_legacy_source(path)]
+    legacy_candidates.extend(
+        path for path in (mount / "OLD" / "train_data.csv" for mount in mounts)
+        if path.is_file()
+    )
+    if not current_candidates and legacy_candidates:
         raise FileNotFoundError(
             "Only superseded OLD/train_data.csv was found; attach the corrected "
-            "current competition file"
+            "current competition file or set RNA_DATA_PATH to its exact path."
         )
-    found = ", ".join(map(str, candidates)) or "none"
+    found = ", ".join(map(str, current_candidates)) or "none"
     raise FileNotFoundError(
-        f"Could not uniquely locate Ribonanza train_data.csv under {root}; found: {found}"
+        f"Could not uniquely locate Ribonanza train_data.csv in the fixed mount "
+        f"locations; found: {found}. Checked: {', '.join(map(str, checked))}. "
+        "Set RNA_DATA_PATH to select a non-OLD source explicitly. "
+        "Other subdirectories are not searched."
     )
 
 
 def main():
-    competition_input = find_competition_input()
+    print("Stage: source discovery (bounded mounts or RNA_DATA_PATH)", flush=True)
+    competition_input = find_competition_input(data_path=os.environ.get("RNA_DATA_PATH"))
     print(f"Using competition data: {competition_input}", flush=True)
 
     if not re.fullmatch(r"[0-9a-fA-F]{40}", REPOSITORY_REF):

@@ -1,0 +1,1094 @@
+{
+  "evidence": {
+    "comprehensive_review": {
+      "basis": "git_blob",
+      "bytes": 38811,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "docs/comprehensive_review_2026-10-22.md",
+      "sha256": "5e7e7b54431e0ee6925a7588ca6e95cf52bbab91c902a8a444608568b0efffe6"
+    },
+    "current_readme_v13_claim": {
+      "basis": "git_blob",
+      "bytes": 26917,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "README.md",
+      "sha256": "d24446a762736c6eb79af44ff832864f1b304902b1426177cbe86db279223589"
+    },
+    "earlier_all_2a3_1000_row_slice": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 1667744,
+      "namespace": "provided_earlier_slice",
+      "path": "train_data_1000.csv",
+      "sha256": "23264a9069b4e735a7d3189d8f941427f7439989037e103dbcbe104c0b60537e"
+    },
+    "frozen_manifest": {
+      "basis": "git_blob",
+      "bytes": 9949,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "docs/research_freeze_2026-11-08.json",
+      "sha256": "847f53be8f1ca5bf2aebfd50753ee007339ece348b87bb0d7c60ce9e5104a0c3"
+    },
+    "frozen_protocol": {
+      "basis": "git_blob",
+      "bytes": 16123,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "docs/final_test_protocol.md",
+      "sha256": "5c8e37ba4bc33093a6f425295a87896a811f46416f77a61e7a6463cf773fe8b9"
+    },
+    "local_12_sequence_smoke": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 800,
+      "namespace": "historical_kernel_work",
+      "path": "smoke_rna.csv",
+      "sha256": "b881922702e63077e67bf7590c5432f91b9a714d8101a783924d26d1c17d5289"
+    },
+    "local_20_sequence_paired_smoke": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 2284,
+      "namespace": "historical_kernel_work",
+      "path": "paired_smoke_rna.csv",
+      "sha256": "7dccc4b2fea5c47e3e677477b83b27e92ce36b853aee259626326a41c726a449"
+    },
+    "old_recovery_receipt": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 1230,
+      "namespace": "repository",
+      "path": "outputs/exposure-recovery/recovery_receipt.json",
+      "sha256": "d39ab37f366a7bcc36c826927f09b50c81a39a6534cc0431daf21b882f628eee"
+    },
+    "v10_archive_readme": {
+      "basis": "git_blob",
+      "bytes": 4704,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v10-fec86dc/README.md",
+      "sha256": "71b89726312e5bf4abab1900a713eeb869406a7b9a7b600af07c46c4770c13e5"
+    },
+    "v10_manifest": {
+      "basis": "git_blob",
+      "bytes": 688,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v10-fec86dc/run_manifest.json",
+      "sha256": "4820e5360fe8f919686ca876b6e829a52b07df70f5419e93c981bdba10d100db"
+    },
+    "v11_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 3437,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v11/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "0f412aa078737a8acf3d47cc6e00e5f66e1259e88a11d5f9eb01b57d99880258"
+    },
+    "v11_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 12471,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v11/rna-reactivity-grouped-ablation.log",
+      "sha256": "cdec3bc02871245e8a0de63778456b6d1233a9c8d9389b5528217745629c8332"
+    },
+    "v12_artifact_results_run_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 6015,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v12/artifacts/results/run_manifest.json",
+      "sha256": "e46ced18939706a1a298639720660067db22e92e96ed0bfea6e9dd672f515a24"
+    },
+    "v12_artifact_results_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2453,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v12/artifacts/results/split_report.json",
+      "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+    },
+    "v12_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 4482,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v12/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "31f78b02e6b9c823e71618378c883f1c10d9ca4821d274dac615160adb547a98"
+    },
+    "v12_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 77778,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v12/rna-reactivity-grouped-ablation.log",
+      "sha256": "4d657e31f4a1db248bea73f16af12663bcee9e2d03531d729efe738fb4a5da42"
+    },
+    "v13_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 9425,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v13/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "32b4afbede67e016f67a34b8af80512b41e30ae0698b58a64a468b3d163a65e6"
+    },
+    "v13_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 17922,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v13/rna-reactivity-grouped-ablation.log",
+      "sha256": "4a9b02238423ed70ae83c346e8cd104d35a6ef1d90ac7fd88d5287f8c68650cd"
+    },
+    "v14_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 12032,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v14/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "0fa01c2d5a81f7f21a0546edefc1bd32f03009f54431929706a423d27b31f4ca"
+    },
+    "v14_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 1658,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v14/rna-reactivity-grouped-ablation.log",
+      "sha256": "9c7f5590f16d7feafc59c5a84cf258e49a18b9d766f9074a8f562d691a43f583"
+    },
+    "v15_artifact_results_run_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 6766,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/results/run_manifest.json",
+      "sha256": "1ff764ca3356be49d22a99bc8d6f6bee4b6cf52bdeca4692329c857d0b3b5159"
+    },
+    "v15_artifact_results_similarity_split_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 53018,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/results/similarity_split_manifest.json",
+      "sha256": "1c893da520be33584182e8cbaca45af2dd3f9574a4ef2f2f996ecfee549249ba"
+    },
+    "v15_artifact_results_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 1702,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/results/split_report.json",
+      "sha256": "8c4e19da15fbf03bca27c26356e80e3a1404c6568b912eed649575cca1556d04"
+    },
+    "v15_artifact_similarity_split_manifest_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 53018,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/artifacts/similarity_split_manifest.json",
+      "sha256": "1c893da520be33584182e8cbaca45af2dd3f9574a4ef2f2f996ecfee549249ba"
+    },
+    "v15_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 12188,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "be05bee41441af00296a4eb69fbe86fa260e62c26d3f417fd7aabc7591a0c4ba"
+    },
+    "v15_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 33369,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v15/rna-reactivity-grouped-ablation.log",
+      "sha256": "fa330ce1308734521751869cffe2b9df3258c6696e97305182dc66c5491e5b78"
+    },
+    "v16_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 14729,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v16/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "a9cc0e92b59f41a03d46f07967a3418783586bfd68b1d6ab9547613543273fad"
+    },
+    "v16_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 15203,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v16/rna-reactivity-grouped-ablation.log",
+      "sha256": "2aa98f61dc39a900e0577fb70a3c5d32821deb17d42d8cd9eb81f76a008db8d9"
+    },
+    "v17_archive_readme": {
+      "basis": "git_blob",
+      "bytes": 1843,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v17-9d904ff/README.md",
+      "sha256": "5020dd1104fd5e02c00e10c64df663f4e75a0b28e6c61a8870bbba7b1abe7690"
+    },
+    "v17_manifest": {
+      "basis": "git_blob",
+      "bytes": 6891,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v17-9d904ff/run_manifest.json",
+      "sha256": "bc48e82d335b91c6e5bcad668c6412f176ac850219f046b4fa9c801135f7ee1e"
+    },
+    "v17_v18_private_membership": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 184437,
+      "namespace": "repository",
+      "path": "outputs/exposure-recovery/v17-v18-membership.private.json",
+      "sha256": "665c18052ebe4fcf9b45367282de8194917299d4bdf6fe686cc02de7526b8bae"
+    },
+    "v18_api_metadata": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 669,
+      "namespace": "prior_review_work",
+      "path": "kaggle-current-source/api-metadata.json",
+      "sha256": "f6e360f34eb20f662f97933aea2471c42568da50153c26d4628a0407f1e4fb62"
+    },
+    "v18_archive_readme": {
+      "basis": "git_blob",
+      "bytes": 3023,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v18-df2d87b/README.md",
+      "sha256": "c778dfd81d8bf01cbb47dca33190104fac8e621c621cca113be9bd297429731d"
+    },
+    "v18_manifest": {
+      "basis": "git_blob",
+      "bytes": 6841,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v18-df2d87b/run_manifest.json",
+      "sha256": "43066419f997178929e92a99791775972aa4ff77b0d6f3fca987a97813b884cd"
+    },
+    "v18_original_log": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 255312,
+      "namespace": "prior_review_work",
+      "path": "kaggle-current-raw/rna-reactivity-grouped-ablation.log",
+      "sha256": "9bdd2b5352d5c431f49fd720168493f7ac5432a1400b46977813b83d1eebd799"
+    },
+    "v1_log": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 1499,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v1/rna-reactivity-grouped-ablation.log",
+      "sha256": "715924ef44aea116ef914af4edf6a5f5a5eb041b472c7621fbbdcb9184055936"
+    },
+    "v2_log": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 2,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v2/rna-reactivity-grouped-ablation.log",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "v2_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v2/rna-reactivity-grouped-ablation.log",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "v3_log": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 2,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v3/rna-reactivity-grouped-ablation.log",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "v3_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v3/rna-reactivity-grouped-ablation.log",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "v4_log": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 12152,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v4/rna-reactivity-grouped-ablation.log",
+      "sha256": "ede1df2f2ff41cba45e8b1c0010d62ab995cbf587264e5b92aea4b931b3b22d4"
+    },
+    "v4_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 12152,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v4/rna-reactivity-grouped-ablation.log",
+      "sha256": "ede1df2f2ff41cba45e8b1c0010d62ab995cbf587264e5b92aea4b931b3b22d4"
+    },
+    "v4_private_membership": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 183514,
+      "namespace": "repository",
+      "path": "outputs/exposure-recovery/v4-membership.private.json",
+      "sha256": "d4d71810d9149d964954cafb19fcb2ca28e2734bc32eee8d2b4e35e777661732"
+    },
+    "v4_saved_ablation": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 15255,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v4/rna-reactivity-prediction/experiments/run_ablation.py",
+      "sha256": "3eae0246bc7d083b6f3799f86b573d3cfc0dc8816809589327022a6c916a201c"
+    },
+    "v4_saved_loader": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 6364,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v4/rna-reactivity-prediction/src/data_pipeline_reactivity.py",
+      "sha256": "b88a9ca622a421c4503dac04e9679fef0da8bfd6e0233ff449ef342638fb8b56"
+    },
+    "v4_saved_splitter": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 1386,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v4/rna-reactivity-prediction/src/splitting.py",
+      "sha256": "5af239ca274b22c4e45a49ada872fe829937089382f0afce6f6163647e127abc"
+    },
+    "v4_split": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 438,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v4/results/split_report.json",
+      "sha256": "4e58fae413e861030d8c28327b9bd5903d1a16bef10e2b0058d40c5f88322545"
+    },
+    "v5_candidate_ablation": {
+      "basis": "git_blob",
+      "bytes": 15419,
+      "commit": "7c8ad3bda085b407ed81f605c3d366f214ad9625",
+      "namespace": "repository",
+      "path": "experiments/run_ablation.py",
+      "sha256": "62a180392e23c0c98f787b748f02e71f3de898260b5c835d6304c89f39778ff7"
+    },
+    "v5_candidate_config": {
+      "basis": "git_blob",
+      "bytes": 103,
+      "commit": "7c8ad3bda085b407ed81f605c3d366f214ad9625",
+      "namespace": "repository",
+      "path": "configs/ablation_config.yaml",
+      "sha256": "93611507f039fb5a24ff0b5c8780572e00a717df832c1f0d4644e36861cea4e1"
+    },
+    "v5_candidate_sampler": {
+      "basis": "git_blob",
+      "bytes": 1544,
+      "commit": "7c8ad3bda085b407ed81f605c3d366f214ad9625",
+      "namespace": "repository",
+      "path": "src/data_loading.py",
+      "sha256": "76ff8a7b50ed6133046d3ace0bf557b535ca1ebddc30296941f5f6ec64a3cd21"
+    },
+    "v5_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2742,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v5/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "3ee5861a5ed74752e8fa38a5855128f57ae7d92aa0db4eac921e731d8a143516"
+    },
+    "v5_followup_environment_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 150,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v5/artifacts/results/environment.json",
+      "sha256": "6f5542dd3a6a33ba76d8683c29a6984910d24074075a3ee3f3e3e958d30cc991"
+    },
+    "v5_followup_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 844,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v5/artifacts/results/split_report.json",
+      "sha256": "a9ac60c0733babc3b65bd734d92d69f72c2b8d3cd601ce3ddd6062d578eee7fd"
+    },
+    "v5_log": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 32193,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v5/rna-reactivity-grouped-ablation.log",
+      "sha256": "f527619f1f3e16c35c78e4606ce6b4671f1a20c0ce4f2b98269fcde4665bcd5d"
+    },
+    "v5_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 32193,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v5/rna-reactivity-grouped-ablation.log",
+      "sha256": "f527619f1f3e16c35c78e4606ce6b4671f1a20c0ce4f2b98269fcde4665bcd5d"
+    },
+    "v5_split": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 844,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v5/results/split_report.json",
+      "sha256": "a9ac60c0733babc3b65bd734d92d69f72c2b8d3cd601ce3ddd6062d578eee7fd"
+    },
+    "v6_log": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 2,
+      "namespace": "historical_kernel_work",
+      "path": "kaggle_outputs_v6/rna-reactivity-grouped-ablation.log",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "v6_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v6/rna-reactivity-grouped-ablation.log",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "v7_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2908,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v7/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "4e19e71bbac3a05c2b3da536d5aaccb242497859c62bd992c8b069d814bde826"
+    },
+    "v7_followup_environment_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 246,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v7/artifacts/results/environment.json",
+      "sha256": "a9c0b05a18c424c32c00c76ee39cab6618784c5b19e31cfce5b5b2b379bfbfad"
+    },
+    "v7_followup_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2453,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v7/artifacts/results/split_report.json",
+      "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+    },
+    "v7_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 73976,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v7/rna-reactivity-grouped-ablation.log",
+      "sha256": "c5f3f7d4f8acbf6aadc1d18e5df11a7ce064707b1510f5c96d4c332be6c47bd7"
+    },
+    "v8_entrypoint_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2937,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v8/source/rna-reactivity-grouped-ablation.py",
+      "sha256": "14038e3d0aeddc1274669b02632963e0cf00e689d9abf3d462006b25161766e1"
+    },
+    "v8_followup_environment_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 243,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v8/artifacts/results/environment.json",
+      "sha256": "a567a0b44baaa7a60215dc30c1c1646e8d02802a6cd5776553494ecaf5e1d1be"
+    },
+    "v8_followup_split_report_json": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 2453,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v8/artifacts/results/split_report.json",
+      "sha256": "4621a1bb17fc89617c8956285d95aef5ab051759b868d8b2d281205e047791ee"
+    },
+    "v8_log_retrieved_2026_12_29": {
+      "basis": "version_specific_kaggle_retrieval",
+      "bytes": 71799,
+      "namespace": "repository",
+      "path": "outputs/history-recovery-v8/rna-reactivity-grouped-ablation.log",
+      "sha256": "ad265edf12554751c1db5f119e7266ce3961928a3d4fce90a58177460655edf4"
+    },
+    "v9_archive_readme": {
+      "basis": "git_blob",
+      "bytes": 4877,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v9-bff599f/README.md",
+      "sha256": "08cab012c6e39f053ac3d5812851895241195bde8ccc31b933ae5870e91cd9d8"
+    },
+    "v9_manifest": {
+      "basis": "git_blob",
+      "bytes": 656,
+      "commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+      "namespace": "repository",
+      "path": "results/kaggle-v9-bff599f/run_manifest.json",
+      "sha256": "0b6bc18880bf06cf9b6fb0d1ad28a97364aacc381abca4d08790a3435aabf4cb"
+    },
+    "v9_v10_private_membership": {
+      "basis": "existing_local_file_bytes",
+      "bytes": 184151,
+      "namespace": "repository",
+      "path": "outputs/exposure-recovery/v9-v10-membership.private.json",
+      "sha256": "41b98bf51adef08bcf5fec24248a1a676871eb279c1c4b8e100876112bfe171b"
+    }
+  },
+  "evidence_namespaces": {
+    "historical_kernel_work": "Paths relative to the saved original-kernel historical work directory, configured locally; no personal absolute path is published.",
+    "prior_review_work": "Paths relative to the saved comprehensive-review work directory, configured locally.",
+    "provided_earlier_slice": "Filename of the separately supplied earlier local CSV; no personal absolute path is published.",
+    "repository": "Paths relative to repository root; git-blob evidence includes its commit; outputs paths identify ignored private originals."
+  },
+  "final_test_access_allowed": false,
+  "history_complete": false,
+  "inventory_code_commit": "ab204aab5ca0972d61465b3561d9d6ce31fdb83f",
+  "inventory_date": "2026-12-28",
+  "inventory_schema_version": 1,
+  "kernel": "tooru4777/rna-reactivity-grouped-ablation",
+  "last_follow_up_date": "2026-12-29",
+  "last_member_access_review": "v12_v15_v16_access_review_2026-12-29.json",
+  "last_remaining_history_followup": "remaining_history_followup_2026-12-29.json",
+  "limitations": [
+    "No raw RNA sequences, source rows, target values or personal absolute paths are published in this inventory.",
+    "Original snapshot source hashes missing from historical runs are not retroactively supplied by hashes of new downloads.",
+    "V4 reconstruction uses only the first 1000 source rows and two metadata columns; it matches archived counts/splits but no original full-sequence fingerprint was recorded.",
+    "This inventory does not certify unseen kernels or earlier local work outside the inspected history.",
+    "GPU execution cannot recover missing history or determine unrecorded access scope; a successful development simulation does not authorize final-test access.",
+    "No candidate final-test targets were parsed, no prediction or training was run, and the frozen protocol was not edited by this inventory."
+  ],
+  "readiness_kernel_attempts": [
+    {
+      "execution_verified": false,
+      "kernel": "tooru4777/rna-reactivity-readiness-smoke",
+      "receipt": "gpu_smoke_attempt_v1_2026-12-28.json",
+      "scope": "Configured for V18 development cohort; actual access unknown from empty log.",
+      "status": "CANCEL_ACKNOWLEDGED",
+      "version": 1
+    },
+    {
+      "access_classification_limit": "Existing streaming-parser access issue remains subject to the complete-history review; no independence clearance is implied.",
+      "cohort_data_sha256": "b22fa846f25f22bb096045abb9ee5706028e1f60d78cf751c6329bfb7410a89b",
+      "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+      "execution_verified": true,
+      "kernel": "tooru4777/rna-reactivity-readiness-smoke",
+      "membership": "verified same 1000-sequence V18 cohort",
+      "receipt": "gpu_smoke_attempt_v2_2026-12-28.json",
+      "retained_diagnostics_partition": "cv",
+      "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+      "status": "COMPLETE",
+      "test_result_rows": 0,
+      "version": 2
+    }
+  ],
+  "scope": "Original kernel versions 1 through 18 plus three named local input files. The separate readiness-smoke kernel has its own attempt receipts and is not renumbered into this history.",
+  "search_scope": "Existing known local original-kernel work, prior-review work, repository archives and documentation; no network output download in this inventory. Follow-up: version-specific Kaggle logs retrieved for V2-V8/V11-V16; entrypoints for V5/V7/V8/V11-V16, without target output downloads.",
+  "supplemental_local_inputs": [
+    {
+      "classification": "input_file_available_run_association_and_access_scope_unresolved",
+      "cohort_sha256": "e851d380ea3ca7cc81105d02532bc5919235a5dc21f490c4ba7b35d44e4fcb34",
+      "counts": {
+        "experiment_type_rows": {
+          "2A3_MaP": 1000
+        },
+        "profiles": 1000,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "earlier_all_2a3_1000_row_slice"
+      ],
+      "id": "earlier_all_2a3_1000_row_slice",
+      "required_follow_up": [
+        "Register actual runs, usage and inspected-output scope; do not infer complete history from fixture names or confuse this input with another cohort."
+      ],
+      "unresolved": true
+    },
+    {
+      "classification": "named_local_run_reports_linked_original_input_identity_and_access_scope_pending",
+      "cohort_sha256": "0ad6d0eb4e75a45298c2ea8dc0bc785a8914ddf34f89a8225d5b5166faaede1e",
+      "counts": {
+        "experiment_type_rows": {
+          "2A3_MaP": 6,
+          "DMS_MaP": 6
+        },
+        "profiles": 12,
+        "unique_sequences": 12
+      },
+      "evidence_ids": [
+        "local_12_sequence_smoke"
+      ],
+      "id": "local_12_sequence_smoke",
+      "required_follow_up": [
+        "Recover original input/source fingerprints or contemporaneous execution provenance for the named local runs; filename/count agreement is insufficient. Classify parser, fitting and inspected-output scope."
+      ],
+      "run_association_followup": {
+        "filename_association_verified": true,
+        "original_input_hash_recorded_by_run": false,
+        "receipt": "remaining_history_followup_2026-12-29.json",
+        "reports": [
+          "smoke_results/split_report.json"
+        ]
+      },
+      "unresolved": true
+    },
+    {
+      "classification": "named_local_run_reports_linked_original_input_identity_and_access_scope_pending",
+      "cohort_sha256": "e1bad35552dbbe1a23e134c46fbddfce3b3c37fbf8167875e86c20684d1b4527",
+      "counts": {
+        "experiment_type_rows": {
+          "2A3_MaP": 20,
+          "DMS_MaP": 20
+        },
+        "profiles": 40,
+        "unique_sequences": 20
+      },
+      "evidence_ids": [
+        "local_20_sequence_paired_smoke"
+      ],
+      "id": "local_20_sequence_paired_smoke",
+      "required_follow_up": [
+        "Recover original input/source fingerprints or contemporaneous execution provenance for the named local runs; filename/count agreement is insufficient. Classify parser, fitting and inspected-output scope."
+      ],
+      "run_association_followup": {
+        "filename_association_verified": true,
+        "original_input_hash_recorded_by_run": false,
+        "receipt": "remaining_history_followup_2026-12-29.json",
+        "reports": [
+          "paired_smoke_results/split_report.json",
+          "paired_smoke_results_v2/split_report.json",
+          "multiseed_smoke_results/split_report.json"
+        ]
+      },
+      "unresolved": true
+    }
+  ],
+  "timezone": "Asia/Taipei",
+  "unresolved_original_kernel_versions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    12,
+    15,
+    16
+  ],
+  "versions": [
+    {
+      "actual_source_commit": null,
+      "classification": "logged_missing_mount_preflight_failure",
+      "counts": {
+        "log_events": 12
+      },
+      "evidence_ids": [
+        "v1_log"
+      ],
+      "membership_status": "not_applicable_to_logged_preflight_failure",
+      "required_follow_up": [],
+      "scope_limit": "This classifies the saved logged attempt, not unrelated local work.",
+      "unresolved": false,
+      "version": 1
+    },
+    {
+      "actual_source_commit": null,
+      "classification": "unresolved_empty_event_log",
+      "counts": {
+        "log_bytes": 2,
+        "log_events": 0
+      },
+      "evidence_ids": [
+        "v2_log",
+        "v2_log_retrieved_2026_12_29"
+      ],
+      "membership_status": "not_recovered",
+      "required_follow_up": [
+        "Recover version-specific execution metadata, source revision and input selection, and substantive execution evidence.",
+        "An empty event array does not prove no data access or no training."
+      ],
+      "unresolved": true,
+      "version": 2
+    },
+    {
+      "actual_source_commit": null,
+      "classification": "unresolved_empty_event_log",
+      "counts": {
+        "log_bytes": 2,
+        "log_events": 0
+      },
+      "evidence_ids": [
+        "v3_log",
+        "v3_log_retrieved_2026_12_29"
+      ],
+      "membership_status": "not_recovered",
+      "required_follow_up": [
+        "Recover version-specific execution metadata, source revision and input selection, and substantive execution evidence.",
+        "An empty event array does not prove no data access or no training."
+      ],
+      "unresolved": true,
+      "version": 3
+    },
+    {
+      "actual_source_commit": "fd4e9cef83cf90251a78b3c0f5fd15dc50095de2",
+      "classification": "membership_reconstructed_counts_match_access_scope_pending",
+      "cohort_sha256": "808b744040f95a161bbc896b986e4a247f6509faf5f30b400c14de8b7785fdc8",
+      "counts": {
+        "cv_profiles": 146,
+        "eligible_profiles": 974,
+        "source_prefix_rows": 1000,
+        "test_profiles": 147,
+        "train_profiles": 681,
+        "unique_sequences": 974
+      },
+      "evidence_ids": [
+        "v4_log",
+        "v4_split",
+        "v4_saved_loader",
+        "v4_saved_ablation",
+        "v4_saved_splitter",
+        "v4_private_membership",
+        "v4_log_retrieved_2026_12_29"
+      ],
+      "logged_failure_stage": "model_to_cuda_before_epoch_training_loop",
+      "membership_status": "reconstructed_from_metadata_prefix_and_saved_source",
+      "original_cohort_sha256": null,
+      "parser_review": "Saved-source hashes match the pinned Git blobs. Dataset construction parses all columns in the first 1000 rows before quality filtering; structure preprocessing follows, while target tensors are extracted by __getitem__. The logged CUDA transfer failure precedes the epoch loop. The 974 retained-member reconstruction does not resolve the discarded-row parsing classification.",
+      "reconstruction_checks": {
+        "all_original_split_counts_match": true,
+        "original_sequence_overlap_counts_match": true,
+        "saved_and_current_splitter_function_ast_match": true
+      },
+      "required_follow_up": [
+        "Review the actual parsing, filtering, feature-computation and inspection scope for exposure classification.",
+        "Retain retrospective reconstruction provenance; no original V4 sequence-set fingerprint is available."
+      ],
+      "source_hash_basis": "new OLD retrieval, not originally recorded by V4",
+      "source_sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+      "unresolved": true,
+      "version": 4
+    },
+    {
+      "actual_source_commit": null,
+      "candidate_reconstruction": {
+        "counts_match_archived_report": true,
+        "original_membership_verified": false,
+        "receipt": "v5_v7_v8_candidate_reconstruction_2026-12-29.json",
+        "recipe": "sample_before_quality"
+      },
+      "candidate_sampler": "First-occurrence ordered unique sequences before quality filtering; random.Random(42).sample(..., 1000); then retain SN_filter == 1 profiles.",
+      "candidate_sampler_verified_as_executed": false,
+      "candidate_source_commit": "7c8ad3bda085b407ed81f605c3d366f214ad9625",
+      "classification": "training_observed_membership_and_source_lineage_unresolved",
+      "counts": {
+        "eligible_profiles": 560,
+        "requested_unique_sequences": 1000,
+        "seed": 42,
+        "unique_sequences": 309
+      },
+      "evidence_ids": [
+        "v5_log",
+        "v5_split",
+        "v5_candidate_sampler",
+        "v5_candidate_ablation",
+        "v5_candidate_config",
+        "v5_log_retrieved_2026_12_29",
+        "v5_entrypoint_retrieved_2026_12_29",
+        "v5_followup_environment_json",
+        "v5_followup_split_report_json"
+      ],
+      "membership_status": "conditional_candidate_reconstructed_original_lineage_and_fingerprint_still_missing",
+      "required_follow_up": [
+        "Recover the actual moving-branch checkout provenance and original complete member/source fingerprints. Candidate reconstruction and count agreement do not certify original members.",
+        "Classify source-wide target parsing and retained fitting/prediction usage against the actual executed code."
+      ],
+      "source_selection_observed": "OLD/train_data.csv; clone from a moving branch; exact checked-out commit absent from log",
+      "unresolved": true,
+      "version": 5
+    },
+    {
+      "actual_source_commit": null,
+      "classification": "unresolved_empty_event_log",
+      "counts": {
+        "log_bytes": 2,
+        "log_events": 0
+      },
+      "evidence_ids": [
+        "v6_log",
+        "v6_log_retrieved_2026_12_29"
+      ],
+      "membership_status": "not_recovered",
+      "required_follow_up": [
+        "Recover version-specific execution metadata, source revision and input selection, and substantive execution evidence.",
+        "An empty event array does not prove no data access or no training."
+      ],
+      "unresolved": true,
+      "version": 6
+    },
+    {
+      "actual_source_commit": null,
+      "candidate_reconstruction": {
+        "counts_match_archived_report": true,
+        "original_membership_verified": false,
+        "receipt": "v5_v7_v8_candidate_reconstruction_2026-12-29.json",
+        "recipe": "quality_before_sample"
+      },
+      "classification": "execution_log_recovered_membership_and_access_scope_pending",
+      "counts": {
+        "eligible_profiles": 1820,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "v7_log_retrieved_2026_12_29",
+        "v7_entrypoint_retrieved_2026_12_29",
+        "v7_followup_environment_json",
+        "v7_followup_split_report_json"
+      ],
+      "membership_status": "conditional_candidate_reconstructed_original_lineage_and_fingerprint_still_missing",
+      "required_follow_up": [
+        "Recover the actual moving-branch checkout provenance and original complete member/source fingerprints. Candidate reconstruction and count agreement do not certify original members.",
+        "Classify source-wide target parsing and retained fitting/prediction usage against the actual executed code."
+      ],
+      "unresolved": true,
+      "version": 7
+    },
+    {
+      "actual_source_commit": null,
+      "candidate_reconstruction": {
+        "counts_match_archived_report": true,
+        "original_membership_verified": false,
+        "receipt": "v5_v7_v8_candidate_reconstruction_2026-12-29.json",
+        "recipe": "quality_before_sample"
+      },
+      "classification": "execution_log_recovered_membership_and_access_scope_pending",
+      "counts": {
+        "eligible_profiles": 1820,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "v8_log_retrieved_2026_12_29",
+        "v8_entrypoint_retrieved_2026_12_29",
+        "v8_followup_environment_json",
+        "v8_followup_split_report_json"
+      ],
+      "membership_status": "conditional_candidate_reconstructed_original_lineage_and_fingerprint_still_missing",
+      "required_follow_up": [
+        "Recover the actual moving-branch checkout provenance and original complete member/source fingerprints. Candidate reconstruction and count agreement do not certify original members.",
+        "Classify source-wide target parsing and retained fitting/prediction usage against the actual executed code."
+      ],
+      "unresolved": true,
+      "version": 8
+    },
+    {
+      "actual_source_commit": "bff599f5bfa59ccf6a2d202a35231a76384b843a",
+      "classification": "archived_old_holdout_with_recovered_membership",
+      "cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+      "counts": {
+        "cv_evaluations": 24,
+        "eligible_profiles": 1820,
+        "model_variants": 4,
+        "split_strategies": 2,
+        "training_seeds": 3,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "v9_manifest",
+        "v9_archive_readme",
+        "v9_v10_private_membership",
+        "old_recovery_receipt"
+      ],
+      "exposure_scope": "All recovered development members must be represented, irrespective of their partition under one split.",
+      "membership_status": "recovered_and_full_recorded_sequence_fingerprint_matches",
+      "required_follow_up": [],
+      "scope_limit": "Recovered membership and archived evidence do not certify complete history or final-test independence.",
+      "source_hash_basis": "new OLD retrieval; original run did not record full source hash",
+      "source_sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+      "unresolved": false,
+      "version": 9
+    },
+    {
+      "actual_source_commit": "fec86dc0b2fd23e2e5433b6c65380a9baad1a9f5",
+      "classification": "archived_old_holdout_with_recovered_membership",
+      "cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+      "counts": {
+        "cv_evaluations": 24,
+        "eligible_profiles": 1820,
+        "model_variants": 4,
+        "split_strategies": 2,
+        "training_seeds": 3,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "v10_manifest",
+        "v10_archive_readme",
+        "v9_v10_private_membership",
+        "old_recovery_receipt"
+      ],
+      "exposure_scope": "All recovered development members must be represented, irrespective of their partition under one split.",
+      "membership_status": "recovered_and_full_recorded_sequence_fingerprint_matches",
+      "required_follow_up": [],
+      "scope_limit": "Recovered membership and archived evidence do not certify complete history or final-test independence.",
+      "source_hash_basis": "new OLD retrieval; original run did not record full source hash",
+      "source_sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+      "unresolved": false,
+      "version": 10
+    },
+    {
+      "actual_source_commit": null,
+      "classification": "logged_checkout_failure_before_runner",
+      "counts": {},
+      "evidence_ids": [
+        "v11_log_retrieved_2026_12_29",
+        "v11_entrypoint_retrieved_2026_12_29"
+      ],
+      "membership_status": "not_applicable_to_logged_predata_failure",
+      "required_follow_up": [],
+      "scope_limit": "Classifies this saved attempt using its retrieved entrypoint and log; does not certify unrelated local work or complete history.",
+      "unresolved": false,
+      "version": 11
+    },
+    {
+      "access_scope": {
+        "execution": "Log confirms all three validation seeds and random/grouped runs completed; this is not an independent final test.",
+        "features": "Sequence features and ViennaRNA features constructed for retained profiles before split-specific loaders.",
+        "metadata_scan": "Full OLD source sequence/SN_filter scan.",
+        "retained_members": "1000 RNA; 1820 quality-eligible profiles, verified against original source and cohort hashes.",
+        "target_parsing": "Second full-source scan parses all columns before retaining sampled sequences; includes reactivity and reactivity_error, and unselected/discarded rows.",
+        "target_use": "Training, CV and historical held-out test evaluation, including baseline and saved error outputs. All retained members are development exposure."
+      },
+      "access_scope_documented": true,
+      "actual_source_commit": "8b18c2a2e797dfe8711452c1445db3decb20993e",
+      "classification": "members_verified_access_stages_documented_global_parser_review_pending",
+      "cohort_sha256": "94fdb9d6195604243b5fbb290b7c1d38ceb3fee810f959fc3e06514783ae366a",
+      "counts": {
+        "eligible_profiles": 1820,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "v12_log_retrieved_2026_12_29",
+        "v12_entrypoint_retrieved_2026_12_29",
+        "v12_artifact_results_run_manifest_json",
+        "v12_artifact_results_split_report_json"
+      ],
+      "membership_receipt": "docs/v12_membership_recovery_2026-12-29.json",
+      "membership_recovered": true,
+      "membership_status": "full_sequence_membership_recovered_fingerprints_match",
+      "required_follow_up": [
+        "Resolve the documented source-wide incidental target parsing classification in the complete-history review; recovered selected members do not imply all parsed rows were fitted."
+      ],
+      "source_sha256": "de5411f82c0d0f833f7fa8b344a2013c65fa78c8ce4a5d8588da50aa71ad4602",
+      "unresolved": true,
+      "version": 12
+    },
+    {
+      "actual_source_commit": null,
+      "classification": "logged_gpu_preflight_failure_before_checkout",
+      "counts": {},
+      "evidence_ids": [
+        "current_readme_v13_claim",
+        "v13_log_retrieved_2026_12_29",
+        "v13_entrypoint_retrieved_2026_12_29"
+      ],
+      "membership_status": "not_applicable_to_logged_predata_failure",
+      "required_follow_up": [],
+      "scope_limit": "Classifies this saved attempt using its retrieved entrypoint and log; does not certify unrelated local work or complete history.",
+      "unresolved": false,
+      "version": 13
+    },
+    {
+      "actual_source_commit": null,
+      "classification": "logged_gpu_preflight_failure_before_checkout",
+      "counts": {},
+      "evidence_ids": [
+        "v14_log_retrieved_2026_12_29",
+        "v14_entrypoint_retrieved_2026_12_29"
+      ],
+      "membership_status": "not_applicable_to_logged_predata_failure",
+      "required_follow_up": [],
+      "scope_limit": "Classifies this saved attempt using its retrieved entrypoint and log; does not certify unrelated local work or complete history.",
+      "unresolved": false,
+      "version": 14
+    },
+    {
+      "access_scope": {
+        "execution": "Logged smoke audit passed; saved wrapper rejects nonempty test_results and test metrics. This does not mean held-out target metadata were untouched.",
+        "features": "MFE and structure-control features constructed on the retained cohort by the runner.",
+        "metadata_scan": "Full corrected source sequence/SN_filter scan.",
+        "retained_members": "256 RNA recovered from complete archived digest assignments; original manifests report 445 eligible profiles. Historical target/profile values were not replayed.",
+        "target_parsing": "Manifest builder and runner each scan permitted metadata/reactivity columns over the full source before filtering; reactivity_error columns are excluded by this loader.",
+        "target_use": "Finite-target counts across retained profiles weight cluster allocation before training. Training uses train; prediction/error diagnostics use CV. Smoke branch does not evaluate held-out test scores."
+      },
+      "access_scope_documented": true,
+      "actual_source_commit": "21f83c1b0adc6a21ca94edd61b60ce333363fddf",
+      "classification": "members_verified_access_stages_documented_global_parser_review_pending",
+      "cohort_sha256": "17bf6370bb4de533830bcf8dbe9b8593bdf2b3bd101aff5ad7a1669d4e3244b6",
+      "counts": {
+        "eligible_profiles": 445,
+        "unique_sequences": 256
+      },
+      "evidence_ids": [
+        "v15_log_retrieved_2026_12_29",
+        "v15_entrypoint_retrieved_2026_12_29",
+        "v15_artifact_results_run_manifest_json",
+        "v15_artifact_results_similarity_split_manifest_json",
+        "v15_artifact_results_split_report_json",
+        "v15_artifact_similarity_split_manifest_json"
+      ],
+      "membership_receipt": "docs/v15_membership_recovery_2026-12-29.json",
+      "membership_recovered": true,
+      "membership_status": "full_sequence_membership_recovered_fingerprints_match",
+      "required_follow_up": [
+        "Resolve the documented source-wide incidental target parsing classification in the complete-history review; recovered selected members do not imply all parsed rows were fitted."
+      ],
+      "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+      "unresolved": true,
+      "version": 15
+    },
+    {
+      "access_scope": {
+        "execution": "Original log reports cv_to_test qualifying hit; no manifest is written because write_manifest_atomic is after the failing audit. Current version-specific output API listing is empty.",
+        "features": "No neural-model or ViennaRNA feature construction by the runner; wrapper stops on the manifest-builder failure before invoking run_ablation.py.",
+        "metadata_scan": "Full source sequence/SN_filter scan in pinned manifest builder.",
+        "retained_members": "Requested 1000 sampled RNA, seed 42. No original saved member set or source hash was located; exact original membership remains unresolved.",
+        "target_parsing": "Full-source permitted reactivity columns are parsed before selection. Retained profiles feed valid_target_weights; finite-value counts weight cluster allocation.",
+        "target_use": "Observed failure inside cross-partition similarity audit proves execution passed target-weight calculation and cluster allocation. Not merely metadata-only access."
+      },
+      "access_scope_documented": true,
+      "actual_source_commit": "b56574c3ce268d48d3a51808e1066b52b0b2af53",
+      "backup_search_receipt": "v16_backup_search_2026-12-29.json",
+      "classification": "logged_similarity_audit_failure_membership_and_parser_scope_pending",
+      "counts": {},
+      "evidence_ids": [
+        "v16_log_retrieved_2026_12_29",
+        "v16_entrypoint_retrieved_2026_12_29"
+      ],
+      "membership_recovered": false,
+      "membership_status": "original_members_not_recovered_no_saved_manifest_or_original_source_hash",
+      "required_follow_up": [
+        "Retain unresolved after the named bounded local/WSL/connected-drive searches. Resume only if an original temporary artifact or contemporaneous member/source fingerprint backup becomes available.",
+        "Resolve documented source-wide parser scope in complete-history review."
+      ],
+      "unresolved": true,
+      "version": 16
+    },
+    {
+      "actual_source_commit": "9d904ff15892e7453dd5ccfba8366657c7a3a473",
+      "classification": "archived_current_cv_development_with_recovered_membership",
+      "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+      "counts": {
+        "cv_evaluations": 54,
+        "eligible_profiles": 1781,
+        "model_variants": 6,
+        "split_strategies": 3,
+        "training_seeds": 3,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "v17_manifest",
+        "v17_archive_readme",
+        "v17_v18_private_membership"
+      ],
+      "exposure_scope": "All recovered development members must be represented, irrespective of their partition under one split.",
+      "membership_status": "recovered_and_full_recorded_sequence_fingerprint_matches",
+      "required_follow_up": [],
+      "scope_limit": "Recovered membership and archived evidence do not certify complete history or final-test independence.",
+      "source_hash_basis": "source hash archived by run and independently rechecked",
+      "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+      "unresolved": false,
+      "version": 17
+    },
+    {
+      "actual_source_commit": "df2d87bd98ce8ad5b4e27766a98ad73cd5085ada",
+      "classification": "archived_current_cv_development_with_recovered_membership",
+      "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+      "counts": {
+        "cv_evaluations": 36,
+        "eligible_profiles": 1781,
+        "model_variants": 4,
+        "split_strategies": 3,
+        "training_seeds": 3,
+        "unique_sequences": 1000
+      },
+      "evidence_ids": [
+        "v18_manifest",
+        "v18_archive_readme",
+        "v17_v18_private_membership",
+        "v18_original_log",
+        "v18_api_metadata"
+      ],
+      "exposure_scope": "All recovered development members must be represented, irrespective of their partition under one split.",
+      "membership_status": "recovered_and_full_recorded_sequence_fingerprint_matches",
+      "required_follow_up": [],
+      "scope_limit": "Recovered membership and archived evidence do not certify complete history or final-test independence.",
+      "source_hash_basis": "source hash archived by run and independently rechecked",
+      "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+      "unresolved": false,
+      "version": 18
+    }
+  ]
+}

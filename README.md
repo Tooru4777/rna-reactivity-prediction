@@ -26,6 +26,16 @@ Recomputing archived error totals checks saved arithmetic; replaying saved
 checkpoints checks evaluation; neither is a new training run. The frozen V18
 model choice and the locked final-test protocol remain in place.
 
+The [final-test readiness review](docs/final_test_readiness_2026-12-21.md)
+lists the remaining recovery, implementation, and access-gate requirements,
+and separates the authorized development GPU simulation from formal testing.
+The [short research summary](docs/research_summary.md) and
+[completion record](docs/completion_goal_2027-01-11.md) provide a compact
+reading path and the milestone's acceptance evidence.
+That readiness milestone was delivered on 2026-12-28: the bounded 12-run GPU
+smoke passed [artifact validation](docs/gpu_smoke_v2_validation_2026-12-28.json).
+Independent final testing remains locked pending its documented prerequisites.
+
 ## Current V18 development evidence
 
 The completed extended-budget development study is archived in
@@ -320,10 +330,13 @@ test discipline:
   implementation is dormant and is not permission to evaluate test targets.
 
 > **Version 13 protocol correction.** Version 13 contained a smoke branch that
-> would have evaluated test, but its downloaded execution log confirms that
-> the run failed at the P100 check (Kaggle allocated two T4 GPUs), before
-> repository checkout, manifest construction, or training. That run therefore
-> produced no test evaluation. The faulty branch has been removed. Formal
+> would have evaluated test. An earlier review recorded a P100 preflight
+> failure after allocation of two T4 GPUs, before repository checkout or
+> training. The V13 log was subsequently retrieved on 2026-12-29 together
+> with its saved entrypoint; both confirm that preflight failure before checkout.
+> The [history follow-up](docs/history_followup_2026-12-29.json) records their
+> fingerprints. This conclusion covers that logged attempt only.
+> The faulty branch has been removed. Formal
 > evaluation still requires a frozen test excluded from model development.
 > Smoke and development may load
 > partition membership solely for split-integrity reporting, but they must not
@@ -405,11 +418,16 @@ python experiments/validate_development_archive.py results/kaggle-v18-df2d87b
    The helper pins the runner in a temporary staging directory and leaves the
    repository placeholder unchanged.
 
-The default submission mode is a non-reportable smoke test: 256 current-
-data sequences, one epoch, seed 42, all three split strategies, and four
+The default submission mode is a non-reportable smoke test: the existing
+1,000-sequence V18 development cohort and frozen manifest, one epoch, seed 42,
+all three split strategies, and four
 Transformer controls (sequence-only, real ViennaRNA, shuffled ViennaRNA, and
-zero structure channels). V17 and V18 have already completed development runs; inspect their evidence
-before scheduling another GPU run.
+zero structure channels). Use `--kernel-id owner/private-smoke-slug` to keep
+smoke outputs separate and `--timeout 1800` to bound the run. The runner probes
+only known competition mounts; other layouts require `RNA_DATA_PATH` rather
+than a recursive scan of the competition tree. V17 and V18 have already
+completed development runs; inspect their evidence before scheduling another
+GPU run.
 
 The archived run used Python 3.12.13, PyTorch 2.7.1 + CUDA 11.8, ViennaRNA
 features, and one Tesla P100 16 GB. New runs pin ViennaRNA 2.7.2, record exact
@@ -442,8 +460,9 @@ docs/                        development journal
   external test set or RNA-family-aware benchmark.
 - MMseqs2 similarity clustering is an operational threshold definition, not a
   guarantee that every biologically related RNA family is separated.
-- Archived V10 seeds used different held-out partitions. Schema-v4 final runs
-  instead keep one frozen cluster membership across all optimisation seeds.
+- Archived V10 seeds used different held-out partitions. The pending final-test
+  protocol specifies one frozen new cohort across all three fixed checkpoints;
+  that formal evaluation has not been executed.
 - Source targets outside `[0, 1]` are retained and clipped for the competition
   metric; the archive reports their counts.
 - Repeated profiles give some sequences greater weight in nucleotide-weighted

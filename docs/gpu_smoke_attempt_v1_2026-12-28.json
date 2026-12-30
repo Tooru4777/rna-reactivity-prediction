@@ -1,0 +1,22 @@
+{
+  "api_status": "CANCEL_ACKNOWLEDGED",
+  "cancellation_cause": "unknown from available evidence",
+  "gpu_allocation_verified": false,
+  "kernel": "tooru4777/rna-reactivity-readiness-smoke",
+  "kernel_version": 1,
+  "limitations": [
+    "A cancellation status and empty log do not establish whether data parsing or training began.",
+    "No successful run, test isolation, GPU allocation, source/cohort identity or model performance is certified by this attempt.",
+    "The final-eval lock and frozen protocol are unchanged."
+  ],
+  "log_bytes": 2,
+  "log_is_empty_event_array": true,
+  "log_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "observed_on": "2026-12-28 Asia/Taipei",
+  "requested_accelerator": "NvidiaTeslaT4",
+  "requested_timeout_seconds": 1800,
+  "scope": "Configured for the already exposed V18 cohort, one seed and one epoch; actual execution is unverified.",
+  "submitted_commit": "e97b1f1ff1606c1e5d82ed6299c0716d8996b3f4",
+  "successful_smoke": false,
+  "verified_complete_evaluations": 0
+}

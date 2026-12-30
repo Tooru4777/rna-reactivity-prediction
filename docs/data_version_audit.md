@@ -3,7 +3,8 @@
 Audit date: 2026-12-21 (Asia/Taipei).
 
 This audit covers both `main`'s V9 archive and the V10/V17/V18 evidence already
-present in draft PR #3. Finding newer development runs changes the rerun
+present in PR #3, which was still a draft at the initial audit and was merged
+as `30aca6be255e25cbd3f6b799d8d1d51b6a7e00c5` on 2026-12-21. Finding newer development runs changes the rerun
 decision: an OLD-data result on `main` does not mean corrected-data training
 has never been performed.
 
@@ -61,6 +62,12 @@ changing their membership or order can change the seed-42 sample. The complete
 OLD CSV is not available for this audit, so per-row flag changes and their
 effects have not been counted. The small earlier 1,000-row CSV slice cannot
 substitute for the full OLD source or the 1,000-sequence V9/V10 cohort.
+
+Subsequent work on the same date retrieved the official OLD file and recovered
+the complete V9/V10 sequence membership using metadata only. The original
+source audit above did not perform that recovery or compare OLD target values;
+its receipt is unchanged. See the [readiness review](final_test_readiness_2026-12-21.md)
+for the later membership evidence and the remaining incomplete history.
 
 ## Which experiments need training again?
 

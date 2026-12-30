@@ -1,0 +1,66 @@
+{
+  "actual_searches": 2,
+  "artifact_scope": "ignored outputs/synthetic-cohort-selection-2026-12-30; internally generated fixture only",
+  "cross_platform_selection_bytes_match": true,
+  "cross_platform_source_regenerated": true,
+  "duplicate_same_id_same_assay_profiles_preserved": 2,
+  "eligible_final_manifest_created": false,
+  "eligible_profiles": 9,
+  "eligible_unique_sequences": 6,
+  "exclusion_counts": {
+    "exact_unique": 1,
+    "overlap_unique": 1,
+    "search_unique": 3,
+    "union_unique": 3
+  },
+  "final_test_access_allowed": false,
+  "formal_size_and_cluster_floors_checked": false,
+  "frozen_tool_pin_verified": true,
+  "history_complete": false,
+  "implementation_sha256": {
+    "runner": "e74e67a1b86e55f4827876c152caf586c795372ed4c68ad825988df9c7eef722",
+    "search_validator": "817227f704b58846cbc27a5a9230e5cdd4190aebb7f702f6b6ad0b40c3c4ae6e",
+    "selection": "fb19071a41c108e2d395738d3f6e30914f251695ceee9091bb78a09ca292d94c"
+  },
+  "limits": [
+    "No real cohort was selected and no history approval or access gate was implemented.",
+    "The small synthetic take does not satisfy or replace the frozen 1000-RNA, assay or cluster floors.",
+    "Metadata, FASTA and TSV processing here is in memory; full-corpus performance remains unverified."
+  ],
+  "metadata_scanner_sha256": "78c2e5336cee9ab09124e7e50770005f9c05a84912d246300d8098fdf94f224a",
+  "numpy": "2.2.5",
+  "original_summary_sha256": "1345aca864032925eb4182fdcdd6264fc66bb9d45d530d85d08f24419351ed58",
+  "pandas": "2.3.3",
+  "protocol_id": "rna-final-2026-11-08-v1",
+  "python": "3.13.13",
+  "reactivity_columns_parsed": false,
+  "recorded_at_utc": "2026-12-30T08:59:29.535407+00:00",
+  "related_local_tests_passed": 73,
+  "revalidation_runtime": {
+    "pandas": "2.2.2",
+    "platform": "win32",
+    "python": "3.12.7"
+  },
+  "search_bundle_sha256": "910cb34e25f6a27f5cb6bc5f89775a6c190e8acf69bc100c6aa6d50b89fc9277",
+  "selected_profiles": 6,
+  "selected_row_ordinals": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    9
+  ],
+  "selected_unique_sequences": 3,
+  "selection_sha256": "c802264562a9d25b425966786aed386851c8ed81d0f6ea6834b6c8708535947a",
+  "source": {
+    "sha256": "bfd74cfe77fdcc69ade4b8bfa525350a769de11384a9f361ec1db4e6d3e0ab74",
+    "size_bytes": 2296
+  },
+  "source_rows": 14,
+  "synthetic_engineering_check_passed": true,
+  "synthetic_seed": 20261230,
+  "tool_binary_sha256": "01d0d7ea577d111743cca75740ee7c0200aebeaa64161e12a37ca9f1a4bdc73f",
+  "tool_version": "18-8cc5c+ds-1",
+  "unit_test_cases_added": 15
+}

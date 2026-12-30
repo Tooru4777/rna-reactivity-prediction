@@ -1,0 +1,91 @@
+{
+  "additional_output_crosschecks": {
+    "cv_only_artifact_row_counts": {
+      "error_analysis_per_profile.csv": 3200,
+      "error_analysis_per_sequence.csv": 2084,
+      "error_by_experiment.csv": 24,
+      "error_by_length.csv": 20,
+      "error_by_structure.csv": 24,
+      "evaluation_metrics.csv": 12,
+      "evaluation_metrics_aggregate.csv": 12,
+      "paired_bootstrap_ci.csv": 18,
+      "prediction_health.csv": 12
+    },
+    "empty_test_columns_checked": {
+      "ablation_aggregate.csv": [
+        "mean_test_mae"
+      ],
+      "ablation_summary.csv": [
+        "test_mae",
+        "test_macro_sequence_mae"
+      ],
+      "baseline_results.csv": [
+        "median_test_mae",
+        "test_mae"
+      ],
+      "test_results.csv": [
+        "test_mae"
+      ]
+    },
+    "independent_error_reconciliation_max_abs_difference_approx": 1.25275e-08,
+    "independent_error_reconciliation_tolerance": 1e-07
+  },
+  "bounded_retry_number": 1,
+  "cohort_data_sha256": "b22fa846f25f22bb096045abb9ee5706028e1f60d78cf751c6329bfb7410a89b",
+  "cohort_sha256": "489cab574a91962284be85374254663380ca056c03d6847c7429d31cca0f636a",
+  "data_parallel": true,
+  "dependencies": {
+    "PyYAML": "6.0.3",
+    "ViennaRNA": "2.7.2",
+    "matplotlib": "3.10.9",
+    "numpy": "2.2.5",
+    "pandas": "2.3.3",
+    "torch": "2.11.0+cu130"
+  },
+  "fatal_log_markers_detected": false,
+  "further_retry_needed": false,
+  "gpu_allocation_verified": true,
+  "gpu_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "kernel": "tooru4777/rna-reactivity-readiness-smoke",
+  "kernel_version": 2,
+  "last_observed_at_utc": "2026-12-28 13:24:54 UTC",
+  "log_event_count": 238,
+  "log_first_event_seconds": 0.825094506,
+  "log_last_event_seconds": 231.482123072,
+  "log_sha256": "f1aafa8862ab77b1e5f83dc0635b109cd75d0fe704d86ca97b2fe6ed7c952b63",
+  "nonfatal_warnings": {
+    "attention_determinism_warning_present": true,
+    "dependency_conflict_messages": [
+      "bigframes 2.51.0 requires google-cloud-bigquery-storage<3.0.0,>=2.30.0, which is not installed.",
+      "ydata-profiling 4.18.4 requires matplotlib<=3.10,>=3.5, but you have matplotlib 3.10.9 which is incompatible.",
+      "dopamine-rl 4.1.2 requires gym<=0.25.2, but you have gym 0.26.2 which is incompatible.",
+      "moviepy 1.0.3 requires decorator<5.0,>=4.0.2, but you have decorator 5.3.1 which is incompatible.",
+      "ydf 0.15.0 requires protobuf<7.0.0,>=5.29.1, but you have protobuf 7.36.2 which is incompatible.",
+      "gradio 6.30.0 requires pillow<13.0,>=8.0, but you have pillow 13.0.0 which is incompatible."
+    ],
+    "interpretation": "Retained environment caveats; the bounded pipeline completed, but this is not a clean-environment certification or bitwise GPU reproducibility claim.",
+    "syntax_warnings_present": true
+  },
+  "note": "Actual outputs passed the versioned smoke validator. This certifies the bounded development plumbing run, not independent final-test readiness or frozen-checkpoint replay.",
+  "observed_on": "2026-12-28 Asia/Taipei",
+  "remaining_bounded_retries": 1,
+  "requested_accelerator": "NvidiaTeslaT4",
+  "requested_timeout_seconds": 1800,
+  "runtime": {
+    "cuda_version": "13.0",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130"
+  },
+  "scope": "Already exposed V18 cohort and frozen split; seed 42, one epoch, four controls and three splits; CV only.",
+  "source_sha256": "527fbcd94ea474054a08346df356ed29381cf2ecb41a84149d8f62c4865a1684",
+  "status": "COMPLETE",
+  "submitted_commit": "d72bff2adb3604203f9e1a7a365099810b78cd0b",
+  "successful_smoke": true,
+  "test_result_rows": 0,
+  "validation_receipt": "gpu_smoke_v2_validation_2026-12-28.json",
+  "validation_receipt_sha256": "ace59474dfcc8f78c8b14c104f6b7f976eb3718c6e57fbd6fbf1c06f3132e983",
+  "verified_complete_evaluations": 12
+}
