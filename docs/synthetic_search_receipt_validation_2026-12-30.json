@@ -1,0 +1,84 @@
+{
+  "actual_searches": 10,
+  "artifact_revalidation_platform": "win32",
+  "artifact_scope": "ignored outputs/synthetic-search-receipts-2026-12-30-v3; synthetic data only",
+  "boundary_hits_by_direction": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "bundle_sha256": {
+    "boundary": "31a77e855f58923278d7673322e994795594e63e07fc0bf2a5bd555d96b189ca",
+    "exclusion": "23bd107288dcf29bc804ebb36bc6c512d8f2d3f5e981c31328a30b68ef25219f"
+  },
+  "earlier_synthetic_attempts": [
+    {
+      "actual_searches": 10,
+      "scope": "earlier implementation; privately retained, superseded by final-implementation replay",
+      "summary_sha256": "d34a60926da49219ba87388aeb6b3d7fbcf8ff1a90d68a09966575ff5d8f9942"
+    },
+    {
+      "actual_searches": 10,
+      "scope": "earlier implementation; privately retained, superseded by final-implementation replay",
+      "summary_sha256": "6883b733500b22db102af4580237bcb599cac6dd5a2f837d6cbfff6c7a3e946e"
+    }
+  ],
+  "eligible_final_manifest_created": false,
+  "exclusion_hits_by_direction": [
+    1,
+    1
+  ],
+  "final_test_access_allowed": false,
+  "history_complete": false,
+  "implementation_sha256": {
+    "runner": "a937df667196890f0bc1ce5f9fc921a3d4d41672b8428adbcd0c7a284e01ddc4",
+    "validator": "817227f704b58846cbc27a5a9230e5cdd4190aebb7f702f6b6ad0b40c3c4ae6e"
+  },
+  "input_pins_regenerated_independently_from_synthetic_seed": true,
+  "limits": [
+    "Only synthetic RNA was searched; this does not establish real-data independence or complete development history.",
+    "Receipt hashes check consistency, not honest execution or future access authorization.",
+    "A complete metadata-only cohort/exclusion integration, cluster construction, cohort lock/access gate, fixed-checkpoint evaluator and bootstrap remain prerequisites."
+  ],
+  "original_summary_sha256": "a1d6a1a650eb99da06ef5036c62aa0eceb31c4cc14510be3f17be3cac16be96e",
+  "protocol_id": "rna-final-2026-11-08-v1",
+  "recorded_at_utc": "2026-12-30T08:39:19.435028+00:00",
+  "related_local_tests_passed": 79,
+  "revalidation": {
+    "boundary": {
+      "directions": 8,
+      "excluded_candidate_count": 0,
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "exclusion": {
+      "directions": 2,
+      "excluded_candidate_count": 1,
+      "hits": [
+        1,
+        1
+      ]
+    }
+  },
+  "sequence_length": 120,
+  "synthetic_engineering_check_passed": true,
+  "synthetic_seed": 20261230,
+  "synthetic_unique_sequences": 3,
+  "tool_binary_sha256": "01d0d7ea577d111743cca75740ee7c0200aebeaa64161e12a37ca9f1a4bdc73f",
+  "tool_version": "18-8cc5c+ds-1",
+  "total_actual_searches_across_three_synthetic_attempts": 30,
+  "unit_test_cases_added": 47
+}

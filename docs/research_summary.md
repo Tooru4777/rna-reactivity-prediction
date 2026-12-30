@@ -35,6 +35,8 @@ review and a separate metadata-only cohort builder, access gate, evaluator,
 and specified cluster-bootstrap implementation remain prerequisites. A tested
 metadata eligibility/profile-ordinal precursor is now implemented; it has not
 selected or certified a final cohort. The
+search-receipt component also passed pinned-MMseqs2 synthetic engineering checks;
+it has not established real-cohort independence. The
 [readiness review](final_test_readiness_2026-12-21.md) records the evidence and
 missing work; the [completion record](completion_goal_2027-01-11.md) documents
 the delivered readiness milestone. The [execution update](execution_progress_2026-12-29.md)

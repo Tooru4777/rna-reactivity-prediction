@@ -1,5 +1,12 @@
 # Independent final-test readiness
 
+Implementation update, 2026-12-30: a [search-receipt contract](search_receipt_contract_2026-12-30.md)
+now revalidates pinned tools, exact argv, artifacts, the exclusion pair and all
+eight boundary directions. Final-code execution on three synthetic RNAs passed
+ten directed searches and cross-platform artifact revalidation; 47 new fixture
+tests passed. Real cohort/exposure evidence, clusters, lock/gate and evaluation
+remain incomplete. This does not unlock formal testing.
+
 Review date: 2026-12-21 (Asia/Taipei).
 Status update: 2026-12-28 (Asia/Taipei).
 
@@ -47,8 +54,8 @@ completion of the independent final test.
 | PR #3 merged | VERIFIED | Main merge `30aca6be255e25cbd3f6b799d8d1d51b6a7e00c5`. |
 | V9/V10 and V17/V18 full members preserved | VERIFIED, partial history only | Private membership hashes and the [recovery receipt](exposure_recovery_2026-12-21.json); [reproducible OLD recovery](old_membership_reproduction_2026-12-28.json). |
 | Every original kernel version inventoried | VERIFIED as an inventory, not clearance | [Version-by-version inventory](development_history_inventory_2026-12-28.json) covers V1–V18 and three local inputs. |
-| Complete reviewed exposure set E | MISSING | V2–V8 and V11–V16 remain unresolved; V4 members were reconstructed, but access classification still needs review. |
-| Metadata-only new-cohort selector and complete exclusion receipts | MISSING | Implement the separate path and retain the specified directed-search evidence. |
+| Complete reviewed exposure set E | MISSING | V2/V3/V4/V5/V6/V7/V8/V12/V15/V16 and local/parser classifications remain unresolved; recovered members alone do not establish complete history. |
+| Metadata-only new-cohort selector and complete exclusion receipts | PARTIAL implementation; formal evidence MISSING | Metadata eligibility/ordinals and a synthetic-tested search-receipt contract exist. Complete reviewed-history integration, actual cohort evidence and selection remain missing. |
 | Locked independent cohort and validated access gate | MISSING | Required execution-artifact hashes are still pending; keep the current hard lock. |
 | Fixed-checkpoint evaluator and specified primary bootstrap | MISSING | Verify a separate implementation on fixtures; do not enable the dormant retraining branch. |
 | GPU plumbing acceptance | VERIFIED, non-reportable development smoke | Version 2 completed 12 one-epoch runs on T4 x2, matching V18 source/cohort fingerprints, with empty test results. See the [validator receipt](gpu_smoke_v2_validation_2026-12-28.json) and [execution receipt](gpu_smoke_attempt_v2_2026-12-28.json). Version 1's cancellation evidence is preserved. |
@@ -148,7 +155,7 @@ the presence of V17/V18 membership.
 | Metadata-only candidate construction | The existing similarity-manifest builder reads target columns and uses measured-target counts for allocation. It is a development tool, not the final candidate selector. | A separate path must parse only the permitted metadata before lock, preserve source row ordinals and legitimate repeated profiles, and apply the frozen quality, alphabet, length, assay, hash-ranking, and feasibility rules. No candidate target, missingness, prediction, or error inspection may guide selection. |
 | Complete development exclusion | A fixed V18 train/CV split alone omits older development exposure. | Search **all metadata-eligible candidates to complete `E` and `E` to all candidates**. Exclude the union of qualifying candidate hits, then rank the remaining candidates deterministically. Archive both directions and the exclusion ledger. |
 | Selected-cohort audits | The existing development manifest does not contain the required independent-test evidence. | Audit selected test to `E` and `E` to selected test, plus all six directed boundaries among fixed V18 train, CV, and the new test. All required boundary searches must complete with zero qualifying hits. Run the frozen all-vs-all search inside the selected test to construct bootstrap connected components, including singletons. |
-| Search execution and receipts | Existing MMseqs2 helpers do not set the frozen `--max-seqs` rule, verify the executable hash, or retain the original FASTA/TSV/stdout/stderr evidence. | Verify binary and runtime dependencies, run the exact frozen parameters including `--max-seqs=max(300, target sequence count)`, and preserve each direction's inputs, argv, version/binary hash, exit status, raw hits, stdout/stderr, parsed counts, and receipt checksums. Validate returned IDs and metrics. An empty TSV alone is not a successful zero-hit audit. |
+| Search execution and receipts | Historical helpers do not implement the frozen receipt requirements. A separate contract and synthetic runner now retain/revalidate exact parameters, binary/version, FASTA/TSV/logs, exit status and all specified directions. | Integrate the tested component with independently reviewed metadata/complete E and produce real-cohort evidence only under the prescribed prerequisites. Synthetic receipt consistency is not final-test clearance. |
 | Cohort lock and access gate | Required execution-artifact hashes remain pending. | Lock source, complete exposure registry, candidates, exclusions, selected sequences/profiles, row ordinals, test clusters, and all audit receipts before any selected-target parsing or model evaluation. Validate the whole dependency chain and fail on missing or mismatched evidence. Keep the original freeze documents unchanged; record execution artifacts separately. |
 | Fixed-checkpoint evaluator | Removing the current hard lock would expose a downstream path that can retrain, refit baselines, and select models/checkpoints. | Implement an independent evaluator that loads exactly the three frozen weights, uses the frozen per-assay median/mean constants, and performs inference with the declared features and masks. It must have no training, baseline fitting, model selection, replacement sampling, or seed/epoch selection. Verify weights and feature provenance before access. |
 | Protocol-specific statistics | Existing bootstrap code groups by seed and uses a different RNG/draw structure. | Implement the frozen three-seed primary statistic and one shared cluster-resampling stream, as detailed below. Do not reuse historical development confidence intervals as final-test evidence. |
